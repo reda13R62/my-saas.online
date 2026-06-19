@@ -35,7 +35,7 @@ export function EquityChart() {
   const lastDataPoint = chartData[chartData.length - 1]
   
   return (
-    <div className="rounded-2xl border border-gray-800 bg-[#0D1117] p-6 h-full flex flex-col transition-all duration-300 hover:border-gray-700">
+    <div className="rounded-2xl border border-gray-800 bg-[#0B0F19] p-6 h-full flex flex-col transition-all duration-300 hover:border-gray-700">
       <div className="flex items-start justify-between mb-6">
         <div>
           <h3 className="text-[11px] font-bold tracking-[0.15em] text-gray-500 uppercase mb-1.5">
@@ -75,7 +75,7 @@ export function EquityChart() {
       <div className="relative flex-1 min-h-[240px]">
         {/* Floating tooltip at the end - styled as dark card with glow */}
         <div className="absolute right-14 top-0 z-10">
-          <div className="rounded-xl border border-gray-800 bg-[#0D1117] px-4 py-2.5 shadow-2xl backdrop-blur-sm shadow-orange-500/5">
+          <div className="rounded-xl border border-gray-800 bg-[#0B0F19] px-4 py-2.5 shadow-2xl backdrop-blur-sm shadow-orange-500/5">
             <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-0.5">Jun 23, 2024</p>
             <p className="text-base font-bold text-white tracking-tight">$124,571.34</p>
           </div>
@@ -152,7 +152,7 @@ export function EquityChart() {
               x={lastDataPoint.month}
               y={lastDataPoint.value}
               r={5}
-              fill="#0D1117"
+              fill="#0B0F19"
               stroke="#f97316"
               strokeWidth={3}
               filter="url(#glow)"

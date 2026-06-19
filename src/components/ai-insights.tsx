@@ -90,7 +90,7 @@ function GlowingBrain() {
 
 export function AIInsights() {
   return (
-    <div className="rounded-xl border border-border bg-[#0d1117] p-4 h-full flex flex-col">
+    <div className="rounded-xl border border-border bg-[#0B0F19] p-4 h-full flex flex-col">
       {/* Header */}
       <div className="flex items-start justify-between mb-1">
         <div className="flex items-center gap-1.5">

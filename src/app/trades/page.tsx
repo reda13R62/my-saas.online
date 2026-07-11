@@ -1,55 +1,63 @@
-"use client";
+import Sidebar from '@/components/sidebar';
+import TopBar from '@/components/trades/TopBar';
+import TradeList from '@/components/trades/TradeList';
+import TradeHeader from '@/components/trades/TradeHeader';
+import TradeChart from '@/components/trades/TradeChart';
+import TradeStats from '@/components/trades/TradeStats';
+import TradeDetails from '@/components/trades/TradeDetails';
 
-import { useState } from 'react';
-import { Sidebar } from '@/components/sidebar';
-import { Header } from '@/components/header';
-import TradeList from '@/components/trades/TradeList'; 
-import TradeDetail from '@/components/trades/TradeDetail';
-import { mockTrades } from '@/data/trades';
-import type { Trade } from '@/types';
-
-export default function TradesPage() {
-  const [selectedTrade, setSelectedTrade] = useState<Trade>(mockTrades[0]);
-
+export default function App() {
   return (
-    <div className="min-h-screen bg-[#111111] font-sans antialiased">
+    <div className="flex h-screen overflow-hidden bg-background" style={{ fontFamily: 'Inter, sans-serif' }}>
       <Sidebar />
-      <main className="ml-[232px]">
-        <Header />
-        
-        <div className="px-6 pb-6">
-          {/* Page Title */}
-          <div className="mb-5">
-            <h1 className="text-[22px] font-bold text-white">Trades</h1>
-            <p className="text-[13px] text-white/45 mt-0.5">
-              Review your trading activity and analyze each trade in detail.
-            </p>
+
+      <div className="flex flex-1 min-w-0 flex-col overflow-hidden ml-[232px]">
+        <TopBar />
+
+        {/* Body */}
+        <div className="flex-1 min-h-0 overflow-hidden flex gap-2.5 p-[10px_12px]">
+
+          {/* Col 1: Trade List */}
+          <div className="w-[262px] shrink-0 bg-card border border-border rounded-xl overflow-hidden flex flex-col">
+            <TradeList />
           </div>
 
-          {/* 3-column layout */}
-          <div className="flex gap-3">
-            {/* Left sidebar — trade list (280px) */}
-            <div className="w-[280px] shrink-0 overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px' }}>
-              <TradeList
-                trades={mockTrades}
-                selectedId={selectedTrade?.id ?? null}
-                onSelect={setSelectedTrade}
-              />
+          {/* Col 2+3: right of trade list */}
+          <div className="flex-1 min-w-0 flex flex-col gap-2.5 overflow-hidden">
+
+            {/* Trade Header card — spans full width of col2+3 */}
+            <div className="shrink-0 bg-card border border-border rounded-xl overflow-hidden">
+              <TradeHeader />
             </div>
 
-            {/* Main content — trade detail (flex-1) */}
-            <div className="flex-1 min-w-0 overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px' }}>
-              {selectedTrade ? (
-                <TradeDetail trade={selectedTrade} />
-              ) : (
-                <div className="flex items-center justify-center min-h-[400px]">
-                  <p className="text-white/45 text-[14px]">Select a trade to view details</p>
+            {/* Below header: screenshot+stats (center) | details (right) */}
+            <div className="flex-1 min-h-0 flex gap-2.5 overflow-hidden">
+
+              {/* Center column: screenshot + stats */}
+              <div className="flex-1 min-w-0 flex flex-col gap-2.5 overflow-hidden">
+
+                {/* Trade Screenshot card */}
+                <div className="flex-1 min-h-0 bg-card border border-border rounded-xl overflow-hidden flex flex-col">
+                  <TradeChart />
                 </div>
-              )}
+
+                {/* Trade Stats card */}
+                <div className="shrink-0 bg-card border border-border rounded-xl overflow-hidden">
+                  <TradeStats />
+                </div>
+
+              </div>
+
+              {/* Right column: Trade Details — same top as screenshot, same bottom as stats */}
+              <div className="w-[300px] shrink-0 bg-card border border-border rounded-xl overflow-y-auto">
+                <TradeDetails />
+              </div>
+
             </div>
           </div>
+
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Sidebar } from "@/components/sidebar"
+import  Sidebar  from "@/components/sidebar"
 import { TopBar } from "@/components/journal/top-bar"
 import { StatsRow } from "@/components/journal/stats-row"
 import { TradeTable } from "@/components/journal/trade-table"

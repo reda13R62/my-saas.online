@@ -1,80 +1,87 @@
-import { BarChart3, ArrowRight, AlertTriangle, TrendingUp, FileText } from "lucide-react"
-import { SectionCard, SectionTitle } from "./section-card"
-import { ProgressBar } from "./progress-bar"
+import { BarChart3, ArrowRight, TrendingUp, FileText, Sparkles, Target } from "lucide-react"
+import { SettingsCard, CardHeader, CardContent, ProgressStat, StatusBadge, CardDivider } from "./settings-card"
 
 const requirements = [
-  {
-    icon: AlertTriangle,
-    label: "Reach $50k in trading volume",
-    current: "Current: $32k",
-    percent: 64,
-  },
-  {
-    icon: TrendingUp,
-    label: "Maintain 65% win rate",
-    current: "Current: 62.7%",
-    percent: 96,
-  },
-  {
-    icon: FileText,
-    label: "Complete 100 trades",
-    current: "Current: 87",
-    percent: 87,
-  },
+  { icon: TrendingUp, label: "Trading Volume", target: "$50k", current: "$32k", value: 64, barColor: "bg-chart-1" },
+  { icon: Target, label: "Win Rate", target: "65%", current: "62.7%", value: 96, barColor: "bg-chart-2" },
+  { icon: FileText, label: "Completed Trades", target: "100", current: "87", value: 87, barColor: "bg-chart-3" },
 ]
 
-// Account tier progress and next-tier requirements
 export function AccountTierCard() {
   return (
-    <SectionCard>
-      <SectionTitle icon={<BarChart3 className="h-4 w-4" />}>Account Tier</SectionTitle>
+    <SettingsCard variant="primary">
+      <CardHeader icon={<BarChart3 className="h-3.5 w-3.5" />} title="Account Tier" />
 
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-xs text-muted-foreground">Current Tier</p>
-          <p className="text-2xl font-bold text-primary">Pro Trader</p>
+      <CardContent>
+        {/* Tier badge and level */}
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Current Tier</p>
+            <p className="mt-1 text-3xl font-bold tracking-tight text-primary">Pro Trader</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Level</p>
+            <p className="mt-1 text-2xl font-bold text-foreground">3/5</p>
+          </div>
         </div>
-        <div className="text-center">
-          <p className="text-xs text-muted-foreground">
-            Level <span className="font-bold text-foreground">3</span> of 5
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-xs text-muted-foreground">Benefits unlocked</p>
-          <p className="text-lg font-bold text-success">15/20</p>
-        </div>
-      </div>
 
-      <ProgressBar value={70} className="mt-3 h-2.5" />
+        <ProgressStat value={70} className="mt-5" barColor="bg-gradient-to-r from-primary/70 to-primary" showLabel={false} />
+        <div className="mt-1.5 flex items-center justify-between text-xs">
+          <span className="text-muted-foreground">Apprentice</span>
+          <span className="font-semibold text-foreground">Elite</span>
+        </div>
 
-      <p className="mt-6 mb-4 text-sm font-semibold text-foreground">Next tier requirements</p>
-      <div className="space-y-4">
-        {requirements.map((req) => {
-          const Icon = req.icon
-          return (
-            <div key={req.label} className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-muted-foreground">
-                <Icon className="h-4 w-4" />
-              </div>
-              <div className="flex-1">
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-foreground">{req.label}</span>
-                  <span className="text-xs text-muted-foreground">{req.current}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ProgressBar value={req.percent} className="h-1.5" />
-                  <span className="w-9 text-right text-xs font-semibold text-foreground">{req.percent}%</span>
-                </div>
-              </div>
+        <CardDivider />
+
+        {/* Benefits */}
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-success/[0.04] px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+              <Sparkles className="h-4 w-4" />
             </div>
-          )
-        })}
-      </div>
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground">Benefits unlocked</p>
+              <p className="text-sm font-bold text-success">15 / 20</p>
+            </div>
+          </div>
+          <StatusBadge label="75%" tone="success" />
+        </div>
 
-      <button className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 active:scale-[0.98] glow-primary-soft">
-        Upgrade to Elite
-        <ArrowRight className="h-4 w-4" />
-      </button>
-    </SectionCard>
+        <CardDivider />
+
+        {/* Requirements */}
+        <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+          Next tier requirements
+        </p>
+        <div className="space-y-5">
+          {requirements.map((req) => {
+            const Icon = req.icon
+            return (
+              <div key={req.label} className="flex items-start gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary/60 text-muted-foreground">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-foreground">{req.label}</span>
+                    <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                      <span className="font-semibold text-foreground">{req.current}</span>
+                      <span className="mx-1">/</span>
+                      {req.target}
+                    </span>
+                  </div>
+                  <ProgressStat value={req.value} className="mt-1.5" barColor={req.barColor} showLabel={false} />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        <button className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary/90 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:opacity-90 active:scale-[0.98]">
+          Upgrade to Elite
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </CardContent>
+    </SettingsCard>
   )
 }

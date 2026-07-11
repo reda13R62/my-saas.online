@@ -25,7 +25,7 @@ function HoloDial({ lots, riskAmt }) {
           transform-origin: center;
         }
       `}</style>
-      <div style={{ position:'relative', width:220, height:220, display:'flex', alignItems:'center', justifyContent:'center' }}>
+      <div style={{ position:'relative', width:'100%', maxWidth:220, aspectRatio:'1 / 1', display:'flex', alignItems:'center', justifyContent:'center' }}>
         {/* Ring 1 – outer slow CW */}
         <svg className="spin-cw" style={{ position:'absolute', inset:0, width:'100%', height:'100%' }} viewBox="0 0 220 220">
           <circle cx="110" cy="110" r="104" fill="none" stroke="rgba(255,122,0,0.1)" strokeWidth="1"/>
@@ -159,7 +159,7 @@ export default function LotSizeCalculator() {
   const pct = `${Math.round(((riskPct-0.25)/1.75)*100)}%`
 
   return (
-    <div className="glass calc-card" style={{ padding:'18px 20px', display:'flex', flexDirection:'column', gridArea:'calc' }}>
+    <div className="bg-card border border-border rounded-xl" style={{ padding:'18px 20px', display:'flex', flexDirection:'column', gridArea:'calc', overflow:'hidden' }}>
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16, flexShrink:0 }}>
         <div style={{ display:'flex', alignItems:'center', gap:10 }}>
@@ -170,10 +170,10 @@ export default function LotSizeCalculator() {
       </div>
 
       {/* Body: 3 columns */}
-      <div style={{ display:'flex', gap:20, flex:1, minHeight:0 }}>
+      <div style={{ display:'flex', gap:20, flex:1, minHeight:0, minWidth:0 }}>
 
         {/* ── Left: Inputs ── */}
-        <div style={{ width:208, flexShrink:0, display:'flex', flexDirection:'column', gap:11, overflowY:'auto' }}>
+        <div style={{ flexBasis:208, minWidth:160, flexShrink:1, display:'flex', flexDirection:'column', gap:11, overflowY:'auto' }}>
 
           {/* Balance */}
           <div>
@@ -281,7 +281,7 @@ export default function LotSizeCalculator() {
         </div>
 
         {/* ── Right: Summary ── */}
-        <div style={{ width:180, flexShrink:0 }}>
+        <div style={{ flexBasis:180, minWidth:140, flexShrink:1 }}>
           <RiskSummary balance={balance} riskPct={riskPct} riskAmt={riskAmt} sl={sl} tp={tp} lots={lots}/>
         </div>
       </div>

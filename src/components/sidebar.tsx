@@ -20,8 +20,8 @@ import { cn } from "@/lib/utils"
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-  { icon: TrendingUp, label: "Trades", href: "/trades" },
   { icon: BookOpen, label: "Journal", href: "/journal" },
+  { icon: TrendingUp, label: "Trades", href: "/trades" },
   { icon: BarChart3, label: "Analytics", href: "/analytics" },
   { icon: Shield, label: "Risk", href: "/risk" },
   { icon: Building2, label: "Prop Firms", href: "/prop-firms" },
@@ -29,7 +29,7 @@ const navItems = [
   { icon: Settings, label: "Settings", href: "/settings" },
 ]
 
-export function Sidebar() {
+export default function Sidebar() {
   const pathname = usePathname()
 
   return (

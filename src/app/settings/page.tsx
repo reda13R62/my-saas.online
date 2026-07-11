@@ -20,14 +20,16 @@ export default function SettingsPage() {
         <main className="flex flex-1 flex-col gap-6">
           <SettingsHeader />
 
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <ProfileCard />
             <AccountTierCard />
-            <TradingPreferencesCard />
+            <div className="md:col-span-2">
+              <TradingPreferencesCard />
+            </div>
             <SecuritySettingsCard />
+            <NotificationPreferencesCard />
           </div>
 
-          <NotificationPreferencesCard />
           <ActionButtons />
         </main>
 

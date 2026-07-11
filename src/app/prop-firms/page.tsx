@@ -1,4 +1,4 @@
-import { Sidebar } from "@/components/sidebar"
+import Sidebar from '@/components/sidebar';
 import { Activity, ChevronDown, Plus, LayoutGrid, List, Lightbulb } from "lucide-react"
 import { SummaryBar } from "@/components/dashboard/summary-bar"
 import { AccountCard } from "@/components/dashboard/account-card"

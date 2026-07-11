@@ -31,7 +31,7 @@ const STATS = [
 
 export default function DrawdownPulse() {
   return (
-    <div className="glass" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'pulse' }}>
+    <div className="bg-card border border-border rounded-xl" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'pulse' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12, flexShrink:0 }}>
         <div style={{ display:'flex', alignItems:'center', gap:7 }}>
           <span style={{ color:'#fff', fontSize:12, fontWeight:800, letterSpacing:'.08em', textTransform:'uppercase' }}>Drawdown Pulse</span>
@@ -65,11 +65,11 @@ export default function DrawdownPulse() {
         </ResponsiveContainer>
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:8, marginTop:12, paddingTop:12, borderTop:'1px solid rgba(255,122,0,0.1)', flexShrink:0 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:8, marginTop:12, paddingTop:16, borderTop:'1px solid rgba(255,122,0,0.1)', flexShrink:0 }}>
         {STATS.map(({ label, val, color }) => (
           <div key={label} style={{ textAlign:'center' }}>
             <div style={{ color:'#6B7280', fontSize:9, fontWeight:600, letterSpacing:'.07em', textTransform:'uppercase', marginBottom:3 }}>{label}</div>
-            <div style={{ color, fontSize:14, fontWeight:800 }}>{val}</div>
+            <div style={{ color, fontSize:16, fontWeight:800 }}>{val}</div>
           </div>
         ))}
       </div>

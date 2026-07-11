@@ -35,7 +35,7 @@ import {
   Smile,
 } from 'lucide-react';
 
-import { Sidebar } from '@/components/sidebar';
+import  Sidebar  from '@/components/sidebar';
 
 const moodData = [
   { date: 'May 12', mood: 35, pnl: -800 },

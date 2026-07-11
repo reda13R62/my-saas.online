@@ -29,7 +29,7 @@ const ALERTS = [
 
 export default function AICommandCenter() {
   return (
-    <div className="glass" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'ai' }}>
+    <div className="bg-card border border-border rounded-xl" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'ai' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12, flexShrink:0 }}>
         <div style={{ display:'flex', alignItems:'center', gap:7 }}>
           <span style={{ color:'#fff', fontSize:12, fontWeight:800, letterSpacing:'.08em', textTransform:'uppercase' }}>AI Command Center</span>
@@ -48,6 +48,7 @@ export default function AICommandCenter() {
             border:'1px solid rgba(255,255,255,0.05)',
             backdropFilter:'blur(10px)',
             cursor:'pointer', transition:'transform .15s, border-color .15s',
+            flex:1, display:'flex', flexDirection:'column', justifyContent:'center',
           }}
           onMouseOver={e=>{e.currentTarget.style.transform='scale(1.01)';e.currentTarget.style.borderColor='rgba(255,122,0,0.2)'}}
           onMouseOut={e=>{e.currentTarget.style.transform='scale(1)';e.currentTarget.style.borderColor='rgba(255,255,255,0.05)'}}

@@ -15,15 +15,17 @@ export default function RiskManagement() {
         padding:'14px 16px 14px',
         background:'#000000',
         display:'flex', flexDirection:'column', gap:12,
+        overflowX:'hidden', minWidth:0,
       }}>
         {/* Top row */}
         <div style={{
           display:'grid',
-          gridTemplateColumns:'1fr 370px',
+          gridTemplateColumns:'minmax(0, 1fr) 370px',
           gridTemplateAreas:'"calc heat"',
           gap:12,
           flex:'0 0 auto',
           minHeight:330,
+          minWidth:0,
         }}>
           <LotSizeCalculator/>
           <RiskHeatmap/>
@@ -32,11 +34,12 @@ export default function RiskManagement() {
         {/* Bottom row */}
         <div style={{
           display:'grid',
-          gridTemplateColumns:'1fr 1fr 370px',
+          gridTemplateColumns:'minmax(0, 1fr) minmax(0, 1fr) 370px',
           gridTemplateAreas:'"pulse spider ai"',
           gap:12,
           flex:'1 1 0',
           minHeight:290,
+          minWidth:0,
         }}>
           <DrawdownPulse/>
           <SpiderChart/>

@@ -26,7 +26,7 @@ const CTooltip = ({ active, payload }) => {
 
 export default function SpiderChart() {
   return (
-    <div className="glass" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'spider', minHeight: '500px' }}>
+    <div className="bg-card border border-border rounded-xl" style={{ padding:'18px 16px', display:'flex', flexDirection:'column', gridArea:'spider', minHeight: '500px' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8, flexShrink:0 }}>
         <div style={{ display:'flex', alignItems:'center', gap:7 }}>
           <span style={{ color:'#fff', fontSize:12, fontWeight:800, letterSpacing:'.08em', textTransform:'uppercase' }}>Risk Factors Spider Chart</span>
@@ -39,7 +39,7 @@ export default function SpiderChart() {
 
       <div style={{ flex:1, minHeight:'350px', width: '100%', position: 'relative' }}>
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart data={DATA} margin={{ top:16, right:48, bottom:16, left:48 }}>
+          <RadarChart data={DATA} margin={{ top:8, right:32, bottom:8, left:32 }} outerRadius="85%">
             <defs>
               <radialGradient id="spiderGrad" cx="50%" cy="50%" r="50%">
                 <stop offset="0%"   stopColor="#FF7A00" stopOpacity={0.4}/>
@@ -47,7 +47,7 @@ export default function SpiderChart() {
               </radialGradient>
             </defs>
             <PolarGrid stroke="rgba(255,255,255,0.07)" gridType="polygon"/>
-            <PolarAngleAxis dataKey="s" tick={{ fill:'#9CA3AF', fontSize:11, fontWeight:600 }}/>
+            <PolarAngleAxis dataKey="s" tick={{ fill:'#9CA3AF', fontSize:13, fontWeight:700 }}/>
             <PolarRadiusAxis angle={90} domain={[0,100]} tick={false} axisLine={false} tickCount={5}/>
             <Tooltip content={<CTooltip/>}/>
             <Radar name="Optimal Range" dataKey="opt"
@@ -67,21 +67,21 @@ export default function SpiderChart() {
       <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:28, marginTop:10, flexShrink:0 }}>
         <div style={{
           display:'flex', alignItems:'center', gap:8,
-          padding:'8px 14px', borderRadius:10,
+          padding:'10px 18px', borderRadius:10,
           background:'linear-gradient(135deg, rgba(255,122,0,0.12), rgba(255,122,0,0.04))',
           border:'1px solid rgba(255,122,0,0.25)',
         }}>
           <div style={{ width:18, height:11, borderRadius:4, background:'linear-gradient(135deg, #FF7A00, #FF9A40)', boxShadow:'0 0 8px rgba(255,122,0,0.5)' }}/>
-          <span style={{ color:'#FF7A00', fontSize:13, fontWeight:800, letterSpacing:'.05em', textShadow:'0 0 10px rgba(255,122,0,0.4)' }}>Current Risk</span>
+          <span style={{ color:'#FF7A00', fontSize:14, fontWeight:800, letterSpacing:'.05em', textShadow:'0 0 10px rgba(255,122,0,0.4)' }}>Current Risk</span>
         </div>
         <div style={{
           display:'flex', alignItems:'center', gap:8,
-          padding:'8px 14px', borderRadius:10,
+          padding:'10px 18px', borderRadius:10,
           background:'rgba(255,255,255,0.03)',
           border:'1px solid rgba(255,255,255,0.12)',
         }}>
           <div style={{ width:18, height:11, borderRadius:4, background:'rgba(255,255,255,0.08)', border:'1px dashed rgba(255,255,255,0.35)' }}/>
-          <span style={{ color:'#E5E7EB', fontSize:13, fontWeight:700, letterSpacing:'.05em' }}>Optimal Range</span>
+          <span style={{ color:'#E5E7EB', fontSize:14, fontWeight:700, letterSpacing:'.05em' }}>Optimal Range</span>
         </div>
       </div>
     </div>

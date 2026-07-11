@@ -11,7 +11,7 @@ export function SectionCard({ children, className }: SectionCardProps) {
   return (
     <div
       className={cn(
-        "glass rounded-2xl border border-border p-5 shadow-lg shadow-black/20 transition-shadow duration-300 hover:shadow-black/40 sm:p-6",
+        "glass overflow-hidden rounded-2xl border border-border p-5 shadow-lg shadow-black/20 transition-shadow duration-300 hover:shadow-black/40 sm:p-6",
         className,
       )}
     >

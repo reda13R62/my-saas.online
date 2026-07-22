@@ -12,10 +12,6 @@ const TAG_COLORS = [
   { color: '#a78bfa', bg: 'rgba(167,139,250,0.12)', border: 'rgba(167,139,250,0.28)' },
 ];
 
-const sectionHeader: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: '#ffffff', letterSpacing: '0.02em' };
-const labelStyle: React.CSSProperties = { fontSize: 10, fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 };
-const valueStyle: React.CSSProperties = { fontSize: 12.5, fontWeight: 500, color: '#e5e7eb', lineHeight: 1.4 };
-
 export default function TradeDetails() {
   const [trade, setTrade] = useState<TradeEntry>(() => getSelectedTrade());
 
@@ -39,32 +35,30 @@ export default function TradeDetails() {
   const dailyPnl = (trade.pnl >= 0 ? '+' : '') + '$' + Math.abs(trade.pnl).toFixed(2);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: '#0D1117' }}>
-
+    <div className="flex flex-col h-full bg-card">
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderBottom: '1px solid #1f2937', flexShrink: 0 }}>
-        <div style={{ width: 28, height: 28, borderRadius: 8, background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="flex items-center gap-[10px] px-[18px] py-[14px] border-b border-border shrink-0">
+        <div className="w-7 h-7 rounded-md flex items-center justify-center" style={{ background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)' }}>
           <BarChart3 size={14} color="#f97316" />
         </div>
-        <span style={sectionHeader}>Trade Details</span>
+        <span className="text-[13px] font-semibold text-foreground">Trade Details</span>
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
-
+      <div className="flex-1 overflow-y-auto overflow-x-hidden">
         {/* Details Grid */}
-        <div style={{ padding: '16px 18px', borderBottom: '1px solid #1f2937' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="px-[18px] py-4 border-b border-border">
+          <div className="flex flex-col gap-[14px]">
             {detailRows.map(({ label, value, label2, value2 }) => (
-              <div key={label} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={labelStyle}>{label}</div>
-                  <div style={{ ...valueStyle, color: label === 'Reason' ? '#9ca3af' : '#e5e7eb', fontSize: label === 'Reason' ? 12 : 12.5, lineHeight: label === 'Reason' ? 1.55 : 1.4 }}>
+              <div key={label} className="flex gap-4 items-start">
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">{label}</div>
+                  <div className={`text-[12.5px] leading-relaxed ${label === 'Reason' ? 'text-muted-foreground' : 'text-foreground/80'} ${label === 'Reason' ? 'text-[12px]' : 'text-[12.5px]'}`}>
                     {value}
                   </div>
                 </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={labelStyle}>{label2}</div>
-                  <div style={{ ...valueStyle, color: label2 === 'Commission' ? '#ef4444' : '#e5e7eb' }}>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">{label2}</div>
+                  <div className="text-[12.5px] leading-relaxed" style={{ color: label2 === 'Commission' ? '#ef4444' : '#e5e7eb' }}>
                     {value2}
                   </div>
                 </div>
@@ -74,66 +68,66 @@ export default function TradeDetails() {
         </div>
 
         {/* Notes */}
-        <div style={{ padding: '16px 18px', borderBottom: '1px solid #1f2937' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <MessageSquare size={13} color="#9ca3af" />
-              <span style={sectionHeader}>Notes</span>
+        <div className="px-[18px] py-4 border-b border-border">
+          <div className="flex justify-between items-center mb-[10px]">
+            <div className="flex items-center gap-[7px]">
+              <MessageSquare size={13} className="text-muted-foreground" />
+              <span className="text-[13px] font-semibold text-foreground">Notes</span>
             </div>
-            <button style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 600, color: '#f97316', background: 'rgba(249,115,22,0.1)', border: '1px solid rgba(249,115,22,0.25)', borderRadius: 6, padding: '4px 10px', cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>
+            <button className="flex items-center gap-[5px] text-[11px] font-semibold cursor-pointer" style={{ color: '#f97316', background: 'rgba(249,115,22,0.1)', border: '1px solid rgba(249,115,22,0.25)', borderRadius: 6, padding: '4px 10px' }}>
               <Edit3 size={11} /> Edit
             </button>
           </div>
-          <p style={{ fontSize: 12, color: '#9ca3af', lineHeight: 1.7, margin: 0, background: 'rgba(255,255,255,0.02)', borderRadius: 8, padding: '10px 12px', border: '1px solid rgba(255,255,255,0.04)' }}>
+          <p className="text-[12px] text-muted-foreground leading-relaxed m-0 rounded-lg p-[10px_12px]" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }}>
             {trade.notes || 'No notes added yet.'}
           </p>
         </div>
 
         {/* Tags */}
-        <div style={{ padding: '16px 18px', borderBottom: '1px solid #1f2937' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 12 }}>
-            <Hash size={13} color="#9ca3af" />
-            <span style={sectionHeader}>Tags</span>
+        <div className="px-[18px] py-4 border-b border-border">
+          <div className="flex items-center gap-[7px] mb-3">
+            <Hash size={13} className="text-muted-foreground" />
+            <span className="text-[13px] font-semibold text-foreground">Tags</span>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <div className="flex flex-wrap gap-[6px]">
             {tags.length === 0 && (
-              <span style={{ fontSize: 12, color: '#6b7280' }}>No tags added yet.</span>
+              <span className="text-[12px] text-muted-foreground/60">No tags added yet.</span>
             )}
             {tags.map((label, idx) => {
               const c = TAG_COLORS[idx % TAG_COLORS.length];
               return (
-                <span key={label} style={{ fontSize: 10.5, fontWeight: 600, padding: '4px 10px', borderRadius: 6, background: c.bg, border: `1px solid ${c.border}`, color: c.color, whiteSpace: 'nowrap' }}>
+                <span key={label} className="text-[10.5px] font-semibold px-[10px] py-[4px] rounded-md whitespace-nowrap" style={{ background: c.bg, border: `1px solid ${c.border}`, color: c.color }}>
                   {label}
                 </span>
               );
             })}
-            <button style={{ width: 26, height: 26, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer' }}>
-              <Plus size={12} color="#6b7280" />
+            <button className="w-[26px] h-[26px] rounded-md flex items-center justify-center cursor-pointer" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <Plus size={12} className="text-muted-foreground" />
             </button>
           </div>
         </div>
 
         {/* Performance Impact */}
-        <div style={{ padding: '16px 18px', borderBottom: '1px solid #1f2937' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 14 }}>
+        <div className="px-[18px] py-4 border-b border-border">
+          <div className="flex items-center gap-[7px] mb-[14px]">
             <TrendingUp size={13} color="#22c55e" />
-            <span style={sectionHeader}>Performance Impact</span>
+            <span className="text-[13px] font-semibold text-foreground">Performance Impact</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div className="flex flex-col gap-[6px]">
             {[
               { label: 'Daily P&L', value: dailyPnl },
               { label: 'Weekly P&L', value: '+$1,785.00' },
               { label: 'Monthly P&L', value: '+$3,420.00' },
             ].map(({ label, value }) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(34,197,94,0.03)', border: '1px solid rgba(34,197,94,0.08)', borderRadius: 10, padding: '10px 14px' }}>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
-                <div style={{ fontSize: 15, fontWeight: 800, color: '#22c55e', letterSpacing: '-0.3px' }}>{value}</div>
+              <div key={label} className="flex items-center justify-between rounded-xl px-[14px] py-[10px]" style={{ background: 'rgba(34,197,94,0.03)', border: '1px solid rgba(34,197,94,0.08)' }}>
+                <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">{label}</div>
+                <div className="text-[15px] font-extrabold text-green tracking-tight">{value}</div>
               </div>
             ))}
           </div>
         </div>
 
-        <div style={{ height: 24 }} />
+        <div className="h-6" />
       </div>
     </div>
   );

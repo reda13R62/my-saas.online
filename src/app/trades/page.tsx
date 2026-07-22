@@ -1,5 +1,5 @@
 import Sidebar from '@/components/sidebar';
-import TopBar from '@/components/trades/TopBar';
+import { Header } from '@/components/header';
 import TradeList from '@/components/trades/TradeList';
 import TradeHeader from '@/components/trades/TradeHeader';
 import TradeChart from '@/components/trades/TradeChart';
@@ -12,7 +12,7 @@ export default function App() {
       <Sidebar />
 
       <div className="flex flex-1 min-w-0 flex-col overflow-hidden ml-[232px]">
-        <TopBar />
+        <Header />
 
         {/* Body */}
         <div className="flex-1 min-h-0 overflow-hidden flex gap-2.5 p-[10px_12px]">

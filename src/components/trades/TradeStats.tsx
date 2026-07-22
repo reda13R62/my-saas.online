@@ -18,10 +18,10 @@ export default function TradeStats() {
   const drawdown = `-$${(Math.abs(trade.pnl) * 0.18).toFixed(2)}`;
 
   const stats = [
-    { label: 'Max Run-up', value: runup, icon: TrendingUp, color: '#22c55e' },
-    { label: 'Max Drawdown', value: drawdown, icon: TrendingDown, color: '#ef4444' },
-    { label: 'Total Volume', value: trade.lotSize ? `${trade.lotSize} Lots` : '—', icon: BarChart3, color: '#e5e7eb' },
-    { label: 'Holding Time', value: trade.duration ?? '—', icon: Clock, color: '#e5e7eb' },
+    { label: 'Max Run-up', value: runup, icon: TrendingUp, color: '#22c55e', iconBg: 'rgba(34,197,94,0.12)', iconBorder: 'rgba(34,197,94,0.25)' },
+    { label: 'Max Drawdown', value: drawdown, icon: TrendingDown, color: '#ef4444', iconBg: 'rgba(239,68,68,0.12)', iconBorder: 'rgba(239,68,68,0.25)' },
+    { label: 'Total Volume', value: trade.lotSize ? `${trade.lotSize} Lots` : '—', icon: BarChart3, color: '#e5e7eb', iconBg: 'rgba(255,255,255,0.04)', iconBorder: 'rgba(255,255,255,0.08)' },
+    { label: 'Holding Time', value: trade.duration ?? '—', icon: Clock, color: '#e5e7eb', iconBg: 'rgba(255,255,255,0.04)', iconBorder: 'rgba(255,255,255,0.08)' },
   ];
 
   const timeline = [
@@ -30,25 +30,36 @@ export default function TradeStats() {
   ];
 
   return (
-    <div style={{ display: 'flex', background: '#0D1117', borderRadius: 12, border: '1px solid #1f2937', overflow: 'hidden' }}>
-
+    <div className="flex bg-card rounded-xl border border-border overflow-hidden shadow-lg shadow-black/20">
       {/* Trade Stats */}
-      <div style={{ flex: 1, padding: '16px 18px', borderRight: '1px solid #1f2937' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <div style={{ width: 26, height: 26, borderRadius: 7, background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Activity size={13} color="#f97316" />
+      <div className="flex-1 px-5 py-5 border-r border-border">
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className="w-7 h-7 rounded-md flex items-center justify-center" style={{ background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', boxShadow: '0 0 14px rgba(249,115,22,0.08)' }}>
+            <Activity size={14} color="#f97316" />
           </div>
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#ffffff' }}>Trade Stats</span>
+          <span className="text-[14px] font-bold text-foreground tracking-tight">Trade Stats</span>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {stats.map(({ label, value, icon: Icon, color }) => (
-            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ width: 24, height: 24, borderRadius: 6, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Icon size={11} color={color} />
+        <div className="flex flex-col gap-3">
+          {stats.map(({ label, value, icon: Icon, color, iconBg, iconBorder }) => (
+            <div
+              key={label}
+              className="flex items-center gap-3 rounded-lg px-3.5 py-2.5 transition-all duration-200"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))',
+                border: '1px solid rgba(255,255,255,0.04)',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02))'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)'; }}
+            >
+              <div
+                className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                style={{ background: iconBg, border: `1px solid ${iconBorder}`, boxShadow: `0 0 12px ${iconBorder.replace('0.25', '0.08')}` }}
+              >
+                <Icon size={13} color={color} />
               </div>
-              <div style={{ flex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 10, fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</span>
-                <span style={{ fontSize: 12.5, fontWeight: 700, color }}>{value}</span>
+              <div className="flex-1 flex justify-between items-center">
+                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">{label}</span>
+                <span className="text-[14px] font-extrabold tracking-tight" style={{ color }}>{value}</span>
               </div>
             </div>
           ))}
@@ -56,31 +67,40 @@ export default function TradeStats() {
       </div>
 
       {/* Trade Timeline */}
-      <div style={{ flex: 1, padding: '16px 18px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <div style={{ width: 26, height: 26, borderRadius: 7, background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Target size={13} color="#f97316" />
+      <div className="flex-1 px-5 py-5">
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className="w-7 h-7 rounded-md flex items-center justify-center" style={{ background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', boxShadow: '0 0 14px rgba(249,115,22,0.08)' }}>
+            <Target size={14} color="#f97316" />
           </div>
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#ffffff' }}>Trade Timeline</span>
+          <span className="text-[14px] font-bold text-foreground tracking-tight">Trade Timeline</span>
         </div>
-        <div style={{ position: 'relative', paddingLeft: 4 }}>
-          <div style={{ position: 'absolute', left: 13, top: 6, bottom: 6, width: 1.5, background: 'linear-gradient(180deg, #60a5fa 50%, #22c55e 50%)', opacity: 0.5 }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {timeline.map(({ time, event, price, dotColor }) => (
-              <div key={time} style={{ display: 'flex', alignItems: 'center', gap: 10, position: 'relative' }}>
-                <div style={{ width: 10, height: 10, borderRadius: '50%', background: dotColor, boxShadow: `0 0 10px ${dotColor}40`, flexShrink: 0, zIndex: 1 }} />
-                <div style={{ minWidth: 36 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase' }}>{time}</span>
+        <div className="relative pl-2">
+          {/* Timeline vertical line with gradient */}
+          <div className="absolute left-[14px] top-[8px] bottom-[8px] w-[2px] rounded-full" style={{ background: 'linear-gradient(180deg, #60a5fa 50%, #22c55e 50%)', opacity: 0.4 }} />
+          <div className="flex flex-col gap-4">
+            {timeline.map(({ time, event, price, dotColor }, idx) => (
+              <div key={time} className="flex items-center gap-3 relative">
+                {/* Dot with glow */}
+                <div className="relative shrink-0 z-[1]" style={{ width: 12, height: 12 }}>
+                  <div className="absolute inset-0 rounded-full" style={{ background: dotColor, opacity: 0.25, transform: 'scale(1.8)', filter: 'blur(2px)' }} />
+                  <div className="w-full h-full rounded-full border-2" style={{ background: '#0D1117', borderColor: dotColor, boxShadow: `0 0 10px ${dotColor}60` }} />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <span style={{ fontSize: 12.5, fontWeight: 500, color: '#d1d5db' }}>{event}</span>
+                <div className="min-w-[44px]">
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">{time}</span>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: 12.5, fontWeight: 700, color: dotColor }}>{price}</span>
+                <div className="flex-1">
+                  <span className="text-[13px] font-medium text-foreground/80">{event}</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-[14px] font-extrabold tracking-tight" style={{ color: dotColor }}>{price}</span>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+        {/* Bottom accent line */}
+        <div className="mt-4 pt-3 border-t border-border/40 flex items-center gap-2">
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
         </div>
       </div>
     </div>

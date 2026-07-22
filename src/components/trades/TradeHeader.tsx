@@ -28,29 +28,31 @@ export default function TradeHeader() {
   return (
     <div>
       {/* Row 1: symbol + actions */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 22px 6px 22px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ position: 'relative', width: 38, height: 26, flexShrink: 0 }}>
-            <div style={{ position: 'absolute', left: 0, top: 0, width: 26, height: 26, borderRadius: '50%', background: '#1f2937', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, zIndex: 2, border: '2px solid #111318' }}>
+      <div className="flex items-center justify-between px-[22px] pt-[14px] pb-[6px]">
+        <div className="flex items-center gap-3">
+          <div className="relative w-[38px] h-[26px] shrink-0">
+            <div className="absolute left-0 top-0 w-[26px] h-[26px] rounded-full bg-muted flex items-center justify-center text-[14px] z-[2] border-2 border-background">
               {trade.flag}
             </div>
-            <div style={{ position: 'absolute', left: 14, top: 0, width: 26, height: 26, borderRadius: '50%', background: '#1f2937', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, zIndex: 1, border: '2px solid #111318' }}>
+            <div className="absolute left-[14px] top-0 w-[26px] h-[26px] rounded-full bg-muted flex items-center justify-center text-[14px] z-[1] border-2 border-background">
               🇺🇸
             </div>
           </div>
-          <span style={{ fontSize: 20, fontWeight: 700, color: '#fff', letterSpacing: '-0.5px' }}>{trade.symbol}</span>
-          <span style={{
-            fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 6,
-            background: long ? 'rgba(34,197,94,0.12)' : 'rgba(239,68,68,0.12)',
-            color: long ? '#22c55e' : '#ef4444',
-            border: `1px solid ${long ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}`,
-          }}>
+          <span className="text-[20px] font-bold text-foreground tracking-tight">{trade.symbol}</span>
+          <span
+            className="text-[11px] font-semibold px-[10px] py-[3px] rounded-md"
+            style={{
+              background: long ? 'rgba(34,197,94,0.12)' : 'rgba(239,68,68,0.12)',
+              color: long ? '#22c55e' : '#ef4444',
+              border: `1px solid ${long ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}`,
+            }}
+          >
             {trade.direction}
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-          <button className="flex h-10 items-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-black hover:bg-orange-400 transition-colors" style={{ border: 'none' }}>
+        <div className="flex items-center gap-[9px]">
+          <button className="flex h-10 items-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-black hover:bg-orange-400 transition-colors border-none">
             <Plus className="size-4" /> Add Trade
           </button>
           <button className="icon-btn"><Pencil size={13} /></button>
@@ -60,23 +62,19 @@ export default function TradeHeader() {
       </div>
 
       {/* Row 2: dates */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '2px 22px 10px 22px' }}>
-        <span style={{ fontSize: 11.5, color: '#6b7280' }}>{trade.entryTime}</span>
-        <span style={{ fontSize: 11.5, color: '#4b5563' }}>→</span>
-        <span style={{ fontSize: 11.5, color: '#6b7280' }}>{trade.exitTime}</span>
-        <span style={{ fontSize: 11.5, color: '#6b7280', marginLeft: 4 }}>{trade.id}</span>
+      <div className="flex items-center gap-1.5 px-[22px] pb-[10px]">
+        <span className="text-[11.5px] text-muted-foreground">{trade.entryTime}</span>
+        <span className="text-[11.5px] text-muted-foreground/60">→</span>
+        <span className="text-[11.5px] text-muted-foreground">{trade.exitTime}</span>
+        <span className="text-[11.5px] text-muted-foreground ml-1">{trade.id}</span>
       </div>
 
       {/* Row 3: 7 metrics */}
-      <div style={{ borderTop: '1px solid #1f2937', display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', padding: '13px 22px' }}>
+      <div className="border-t border-border grid grid-cols-7 px-[22px] py-[13px]">
         {metrics.map(({ label, value, color, neon }, i) => (
-          <div key={label} style={{
-            paddingLeft: i > 0 ? 20 : 0,
-            paddingRight: i < metrics.length - 1 ? 20 : 0,
-            borderRight: i < metrics.length - 1 ? '1px solid #1f2937' : 'none',
-          }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: '#9ca3af', marginBottom: 6, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{label}</div>
-            <div style={{ fontSize: 15, fontWeight: 700, color, textShadow: neon ? `0 0 14px ${color}60` : 'none', letterSpacing: '-0.2px' }}>{value}</div>
+          <div key={label} className={`${i > 0 ? 'pl-5' : ''} ${i < metrics.length - 1 ? 'pr-5 border-r border-border' : ''}`}>
+            <div className="text-[10px] font-bold tracking-wider text-muted-foreground mb-1.5 whitespace-nowrap">{label}</div>
+            <div className="text-[15px] font-bold tracking-tight" style={{ color, textShadow: neon ? `0 0 14px ${color}60` : 'none' }}>{value}</div>
           </div>
         ))}
       </div>

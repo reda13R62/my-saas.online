@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   ComposedChart,
   Area,
@@ -33,6 +33,7 @@ import {
   MessageSquare,
   Calendar,
   Smile,
+  Bell,
 } from 'lucide-react';
 
 import  Sidebar  from '@/components/sidebar';
@@ -120,14 +121,78 @@ function LegendDot({ color, glowColor, label }: { color: string; glowColor: stri
   );
 }
 
+/* ── Count-up hook: animates a number from 0 to target on mount ── */
+function useCountUp(target: number, duration = 1200) {
+  const [value, setValue] = useState(0);
+  const startRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let frame: number;
+    const step = (timestamp: number) => {
+      if (startRef.current === null) startRef.current = timestamp;
+      const elapsed = timestamp - startRef.current;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * target));
+      if (progress < 1) {
+        frame = requestAnimationFrame(step);
+      }
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+
+  return value;
+}
+
 export default function App() {
   const [timeframe, setTimeframe] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
+
+  const revengeScore = useCountUp(87, 1200);
+  const disciplineScore = useCountUp(78, 1200);
 
   return (
     <div
       className="flex h-screen w-screen text-gray-100 overflow-hidden"
       style={{ background: '#000000', fontFamily: "'Inter', sans-serif" }}
     >
+      {/* Pulse glow keyframes: fast/urgent for high risk (red), slow/calm for good scores (green) */}
+      <style>{`
+        @keyframes pulse-glow-fast {
+          0%, 100% {
+            filter: drop-shadow(0 0 6px rgba(239,68,68,0.55));
+            opacity: 0.85;
+          }
+          50% {
+            filter: drop-shadow(0 0 22px rgba(239,68,68,1));
+            opacity: 1;
+          }
+        }
+        @keyframes pulse-glow-slow {
+          0%, 100% {
+            filter: drop-shadow(0 0 6px rgba(34,197,94,0.4));
+            opacity: 0.9;
+          }
+          50% {
+            filter: drop-shadow(0 0 16px rgba(34,197,94,0.85));
+            opacity: 1;
+          }
+        }
+        @keyframes ring-breathe-fast {
+          0%, 100% { box-shadow: 0 0 24px rgba(220,38,38,0.4), inset 0 0 14px rgba(220,38,38,0.12); }
+          50% { box-shadow: 0 0 40px rgba(220,38,38,0.75), inset 0 0 20px rgba(220,38,38,0.22); }
+        }
+        @keyframes ring-breathe-slow {
+          0%, 100% { box-shadow: 0 0 10px rgba(34,197,94,0.25); }
+          50% { box-shadow: 0 0 22px rgba(34,197,94,0.5); }
+        }
+        .pulse-fast { animation: pulse-glow-fast 1.4s ease-in-out infinite; }
+        .pulse-slow { animation: pulse-glow-slow 3s ease-in-out infinite; }
+        .ring-breathe-fast { animation: ring-breathe-fast 1.4s ease-in-out infinite; }
+        .ring-breathe-slow { animation: ring-breathe-slow 3s ease-in-out infinite; }
+      `}</style>
+
       {/* Global SVG glow filter defs */}
       <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
@@ -162,64 +227,66 @@ export default function App() {
 
       <Sidebar />
 
-      {/* MAIN */}
-      <div className="flex-1 flex flex-col min-w-0 ml-[232px]" style={{ width: 'calc(100% - 232px)' }}>
+      {/* MAIN (scrolls as one unit — top bar scrolls away like Dashboard) */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden ml-[232px]" style={{ width: 'calc(100% - 232px)' }}>
 
         {/* TOP STATS BAR */}
-        <header
-          className="flex-shrink-0 flex items-center border-b border-gray-800 px-6"
-          style={{ background: '#0D1117', height: 64 }}
-        >
+        <header className="flex items-center justify-between px-6 py-4 bg-black border-b border-border">
+          {/* Left: Stats */}
           <div className="flex items-center gap-0 flex-1 min-w-0">
             {topStats.map((s, i) => (
               <div key={i} className="flex items-center">
-                <div className="flex items-center gap-2 px-4">
-                  <s.icon size={14} className="text-gray-500 flex-shrink-0" />
+                <div className="flex items-center gap-2.5 px-4">
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <s.icon size={13} className="text-muted-foreground" />
+                  </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] text-gray-500 font-medium leading-none mb-0.5">{s.label}</span>
-                    <span className={`text-sm font-bold leading-none ${s.color}`}>{s.value}</span>
+                    <span className="text-[10px] font-semibold text-muted-foreground leading-none mb-0.5 tracking-wide">{s.label}</span>
+                    <span className={`text-sm font-extrabold leading-none tracking-tight ${s.color}`}>{s.value}</span>
                   </div>
                 </div>
                 {i < topStats.length - 1 && (
-                  <div className="w-px h-6 bg-gray-700 flex-shrink-0" />
+                  <div className="w-px h-8 bg-border shrink-0" />
                 )}
               </div>
             ))}
           </div>
 
+          {/* Right: Dashboard-style controls */}
           <div className="flex items-center gap-3 flex-shrink-0 ml-4">
-            <div
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-700 text-xs text-gray-300"
-              style={{ background: '#161b22' }}
-            >
-              <Calendar size={13} className="text-gray-500" />
+            {/* Date Range */}
+            <button className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-[13px] text-foreground hover:bg-accent transition-colors">
+              <Calendar className="h-4 w-4 text-muted-foreground" />
               <span>May 12 – Jun 12, 2024</span>
-            </div>
-            <div
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-700"
-              style={{ background: '#161b22' }}
-            >
-              <div
-                className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
-                style={{ background: 'linear-gradient(135deg,#f97316,#ea580c)' }}
-              >
-                AT
+              <ChevronDown className="h-4 w-4 text-muted-foreground ml-1" />
+            </button>
+
+            {/* Notifications */}
+            <button className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card hover:bg-accent transition-colors">
+              <Bell className="h-[18px] w-[18px] text-muted-foreground" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-orange" />
+            </button>
+
+            {/* User */}
+            <button className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 hover:bg-accent transition-colors">
+              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 flex items-center justify-center">
+                <span className="text-xs font-semibold text-white">AM</span>
               </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-[11px] font-bold text-white">Alex Trader</span>
-                <span className="text-[9px] text-orange-400 font-semibold">Elite Member</span>
+              <div className="text-left">
+                <p className="text-[13px] font-medium text-foreground leading-tight">Alex Morgan</p>
+                <p className="text-[11px] text-muted-foreground">Elite Trader</p>
               </div>
-              <ChevronDown size={13} className="text-gray-500" />
-            </div>
+              <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            </button>
           </div>
         </header>
 
         {/* CONTENT */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden">
+        <div>
           <div className="flex gap-4 p-4" style={{ minHeight: '100%' }}>
 
             {/* LEFT COLUMN */}
-            <div className="flex-1 flex flex-col min-w-0">
+            <div className="flex-1 flex flex-col min-w-0 gap-4">
 
               {/* MERGED CARD: MOOD VS PERFORMANCE + MOOD BREAKDOWN */}
               <div
@@ -293,24 +360,45 @@ export default function App() {
                     </ComposedChart>
                   </ResponsiveContainer>
 
-                  <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-gray-800">
+                  <div className="grid grid-cols-3 gap-4 mt-5 pt-5 border-t border-gray-800">
                     {[
-                      { icon: Smile,     label: 'Average Mood',                  main: '68',      sub: '/100',   subGreen: false },
-                      { icon: Target,    label: 'Mood-Performance Correlation',   main: '0.71',    sub: 'Strong', subGreen: true  },
-                      { icon: TrendingUp,label: 'Best Performance',               main: '60 – 80', sub: 'Mood range', subGreen: false },
+                      { icon: Smile,     label: 'Average Mood',                  main: '68',      sub: '/100',   subGreen: false, iconBg: 'rgba(249,115,22,0.12)', iconBorder: 'rgba(249,115,22,0.25)' },
+                      { icon: Target,    label: 'Mood-Performance Correlation',   main: '0.71',    sub: 'Strong', subGreen: true,  iconBg: 'rgba(34,197,94,0.12)',  iconBorder: 'rgba(34,197,94,0.25)'  },
+                      { icon: TrendingUp,label: 'Best Performance',               main: '60 – 80', sub: 'Mood range', subGreen: false, iconBg: 'rgba(59,130,246,0.12)', iconBorder: 'rgba(59,130,246,0.25)' },
                     ].map((item, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-3 rounded-lg px-4 py-3 border border-gray-800 hover:border-gray-700 transition-colors"
-                        style={{ background: '#161b22' }}
+                        className="flex items-center gap-4 rounded-xl px-5 py-4 transition-all duration-300"
+                        style={{
+                          background: 'linear-gradient(135deg, rgba(22,27,34,0.95), rgba(13,17,23,0.8))',
+                          border: '1px solid rgba(255,255,255,0.06)',
+                          boxShadow: '0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04)',
+                        }}
+                        onMouseEnter={e => {
+                          e.currentTarget.style.borderColor = 'rgba(249,115,22,0.3)';
+                          e.currentTarget.style.boxShadow = '0 6px 32px rgba(249,115,22,0.12), inset 0 1px 0 rgba(255,255,255,0.06)';
+                        }}
+                        onMouseLeave={e => {
+                          e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                          e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04)';
+                        }}
                       >
-                        <item.icon size={22} className="text-orange-400 flex-shrink-0" />
+                        <div
+                          className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                          style={{
+                            background: item.iconBg,
+                            border: `1px solid ${item.iconBorder}`,
+                            boxShadow: `0 0 20px ${item.iconBorder.replace('0.25', '0.1')}`,
+                          }}
+                        >
+                          <item.icon size={20} className="text-orange-400" />
+                        </div>
                         <div className="min-w-0">
-                          <p className="text-[9px] text-gray-500 font-medium leading-tight mb-0.5 truncate">{item.label}</p>
-                          <p className="text-sm font-bold text-white leading-none">
+                          <p className="text-[10px] font-semibold text-gray-500 tracking-wider leading-tight mb-1 uppercase">{item.label}</p>
+                          <p className="text-lg font-extrabold text-white leading-none tracking-tight">
                             {item.main}
                             {item.sub && (
-                              <span className={`text-xs font-normal ml-1 ${item.subGreen ? 'text-green-400' : 'text-gray-400'}`}>
+                              <span className={`text-sm font-semibold ml-1.5 ${item.subGreen ? 'text-green-400' : 'text-gray-400'}`}>
                                 {item.sub}
                               </span>
                             )}
@@ -335,28 +423,28 @@ export default function App() {
                   </div>
 
                   <div className="flex flex-col lg:flex-row items-stretch gap-5">
-                    <div className="grid grid-cols-5 gap-4 flex-1 min-w-0">
+                    <div className="grid grid-cols-5 gap-6 flex-1 min-w-0">
                       {moodBreakdown.map((mood, i) => (
-                        <div key={i} className="flex flex-col items-center min-w-0 px-1 group">
-                          <div className="relative" style={{ width: 90, height: 90 }}>
+                        <div key={i} className="flex flex-col items-center min-w-0 px-2 group">
+                          <div className="relative" style={{ width: 120, height: 120 }}>
                             <ResponsiveContainer width="100%" height="100%">
                               <PieChart>
                                 <Pie
                                   data={[{ value: mood.value }, { value: 100 - mood.value }]}
                                   cx="50%" cy="50%"
-                                  innerRadius={26} outerRadius={40}
+                                  innerRadius={34} outerRadius={54}
                                   startAngle={90} endAngle={450}
                                   dataKey="value" strokeWidth={0}
                                 >
-                                  <Cell fill={mood.color} style={{ filter: `drop-shadow(0 0 8px ${mood.color}99)` }} />
+                                  <Cell fill={mood.color} style={{ filter: `drop-shadow(0 0 16px ${mood.color}cc)` }} />
                                   <Cell fill="#1f2937" />
                                 </Pie>
                               </PieChart>
                             </ResponsiveContainer>
                           </div>
-                          <p className="text-sm font-extrabold mt-2" style={{ color: mood.color }}>{mood.value}%</p>
-                          <p className="text-[11px] font-medium text-gray-400">{mood.days} Days</p>
-                          <p className="text-[10px] text-gray-600 text-center leading-tight mt-0.5">{mood.name}</p>
+                          <p className="text-base font-extrabold mt-3" style={{ color: mood.color }}>{mood.value}%</p>
+                          <p className="text-[12px] font-semibold text-gray-400">{mood.days} Days</p>
+                          <p className="text-[11px] text-gray-500 text-center leading-tight mt-0.5">{mood.name}</p>
                         </div>
                       ))}
                     </div>
@@ -404,7 +492,7 @@ export default function App() {
                 </div>
 
                 <div className="flex items-center gap-5 mb-5">
-                  <div className="relative flex-shrink-0" style={{ width: 96, height: 96 }}>
+                  <div className="relative flex-shrink-0 pulse-slow" style={{ width: 96, height: 96 }}>
                     <svg className="absolute inset-0 w-full h-full" viewBox="0 0 96 96">
                       <circle cx="48" cy="48" r="42" fill="none" stroke="#1f2937" strokeWidth="6" />
                       <circle
@@ -414,11 +502,10 @@ export default function App() {
                         strokeDasharray={`${(78 / 100) * 264} 264`}
                         strokeDashoffset="0"
                         transform="rotate(-90 48 48)"
-                        style={{ filter: 'drop-shadow(0 0 8px rgba(34,197,94,0.4))' }}
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="font-black leading-none text-green-400" style={{ fontSize: 28, textShadow: '0 0 16px rgba(34,197,94,0.5)' }}>78</span>
+                      <span className="font-black leading-none text-green-400" style={{ fontSize: 28, textShadow: '0 0 16px rgba(34,197,94,0.5)' }}>{disciplineScore}</span>
                       <span className="text-[8px] font-bold text-green-400/60 tracking-widest">/100</span>
                     </div>
                   </div>
@@ -493,7 +580,7 @@ export default function App() {
                 <div className="flex items-center gap-4 mb-3">
                   <div className="relative flex-shrink-0" style={{ width: 80, height: 80 }}>
                     {/* Rotating glow ring */}
-                    <svg className="revenge-ring absolute inset-0 w-full h-full" viewBox="0 0 80 80" fill="none">
+                    <svg className="revenge-ring pulse-fast absolute inset-0 w-full h-full" viewBox="0 0 80 80" fill="none">
                       <circle
                         cx="40" cy="40" r="36"
                         stroke="url(#red-glow-gradient)"
@@ -513,12 +600,12 @@ export default function App() {
                     </svg>
                     {/* Outer glow circle */}
                     <div
-                      className="absolute inset-0 rounded-full"
-                      style={{ border: '2px solid rgba(220,38,38,0.5)', boxShadow: '0 0 24px rgba(220,38,38,0.4), inset 0 0 14px rgba(220,38,38,0.12)' }}
+                      className="absolute inset-0 rounded-full ring-breathe-fast"
+                      style={{ border: '2px solid rgba(220,38,38,0.5)' }}
                     />
                     {/* Inner circle with score */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="font-black leading-none text-red-500" style={{ fontSize: 28, textShadow: '0 0 20px rgba(239,68,68,0.6)' }}>87%</span>
+                      <span className="font-black leading-none text-red-500" style={{ fontSize: 28, textShadow: '0 0 20px rgba(239,68,68,0.6)' }}>{revengeScore}%</span>
                       <span className="text-[7px] font-bold text-red-400/70 tracking-wider -mt-0.5">SCORE</span>
                     </div>
                   </div>

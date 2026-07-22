@@ -117,7 +117,7 @@ export default function Dashboard() {
             <div className="col-span-2">
               <EquityChart />
             </div>
-            <div>
+            <div className="h-full">
               <AIInsights />
             </div>
           </div>

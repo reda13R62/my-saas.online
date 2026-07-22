@@ -1,60 +1,47 @@
-import { useState } from 'react'
 import { Calendar, ChevronDown, Bell, Shield } from 'lucide-react'
 
 export default function Header() {
-  const [on, setOn] = useState(true)
   return (
-    <header style={{
-      display:'flex', alignItems:'center', justifyContent:'space-between',
-      padding:'12px 24px', flexShrink:0,
-      background:'rgba(9,13,22,0.97)',
-      borderBottom:'1px solid rgba(255,122,0,0.11)',
-    }}>
+    <header className="flex items-center justify-between px-6 py-4 bg-black">
       {/* Left */}
-      <div style={{ display:'flex', alignItems:'center', gap:14 }}>
-        <div style={{
-          width:48, height:48, borderRadius:16, flexShrink:0,
-          background:'rgba(255,122,0,0.1)',
-          border:'1.5px solid rgba(255,122,0,0.3)',
-          display:'flex', alignItems:'center', justifyContent:'center',
-          boxShadow:'0 0 20px rgba(255,122,0,0.12)',
-        }}>
-          <Shield size={22} style={{ color:'#FF7A00' }}/>
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card">
+          <Shield size={20} className="text-orange" />
         </div>
         <div>
-          <h1 style={{ color:'#fff', fontSize:24, fontWeight:900, letterSpacing:'.12em', textTransform:'uppercase', lineHeight:1.1 }}>
-            Risk Management
-          </h1>
-          <p style={{ color:'#6B7280', fontSize:12, marginTop:2 }}>
+          <h1 className="text-[15px] font-bold text-foreground leading-tight">Risk Management</h1>
+          <p className="text-[11px] text-muted-foreground leading-tight">
             Advanced risk analytics and position management system
           </p>
         </div>
       </div>
 
       {/* Right */}
-      <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-        <button className="btn-outline">
-          <Calendar size={13} style={{ color:'#FF7A00' }}/>
-          May 18 – May 24, 2025
-          <ChevronDown size={12} style={{ color:'#6B7280' }}/>
+      <div className="flex items-center gap-3">
+        {/* Date Range */}
+        <button className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-[13px] text-foreground hover:bg-accent transition-colors">
+          <Calendar className="h-4 w-4 text-muted-foreground" />
+          <span>May 18 – May 24, 2025</span>
+          <ChevronDown className="h-4 w-4 text-muted-foreground ml-1" />
         </button>
 
-        <button style={{
-          width:36, height:36, borderRadius:10, flexShrink:0, position:'relative',
-          background:'rgba(15,23,42,0.8)', border:'1px solid rgba(255,122,0,0.18)',
-          display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-        }}>
-          <Bell size={16} style={{ color:'#CBD5E1' }}/>
-          <span style={{
-            position:'absolute', top:7, right:7, width:7, height:7, borderRadius:'50%',
-            background:'#FF7A00', boxShadow:'0 0 6px rgba(255,122,0,1)',
-          }}/>
+        {/* Notifications */}
+        <button className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card hover:bg-accent transition-colors">
+          <Bell className="h-[18px] w-[18px] text-muted-foreground" />
+          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-orange" />
         </button>
 
-        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-          <span style={{ color:'#9CA3AF', fontSize:12, fontWeight:500 }}>Terminal Mode</span>
-          <div className={`tgl ${on ? 'on' : ''}`} onClick={() => setOn(v => !v)}/>
-        </div>
+        {/* User */}
+        <button className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 hover:bg-accent transition-colors">
+          <div className="h-9 w-9 rounded-full bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 flex items-center justify-center">
+            <span className="text-xs font-semibold text-white">AM</span>
+          </div>
+          <div className="text-left">
+            <p className="text-[13px] font-medium text-foreground leading-tight">Alex Morgan</p>
+            <p className="text-[11px] text-muted-foreground">Elite Trader</p>
+          </div>
+          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+        </button>
       </div>
     </header>
   )

@@ -22,7 +22,6 @@ const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
   { icon: BookOpen, label: "Journal", href: "/journal" },
   { icon: TrendingUp, label: "Trades", href: "/trades" },
-  { icon: BarChart3, label: "Analytics", href: "/analytics" },
   { icon: Shield, label: "Risk", href: "/risk" },
   { icon: Building2, label: "Prop Firms", href: "/prop-firms" },
   { icon: Brain, label: "Psychology", href: "/psychology" },
@@ -56,7 +55,7 @@ export default function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 px-3">
-        <ul className="space-y-0.5">
+        <ul className="space-y-1">
           {navItems.map((item) => {
             const isActive = item.href === pathname
             const Icon = item.icon
@@ -66,13 +65,13 @@ export default function Sidebar() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors",
+                    "flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold transition-colors",
                     isActive
                       ? "bg-orange text-primary-foreground shadow-[0_0_24px_-6px_oklch(0.7_0.19_41/0.6)]"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground"
                   )}
                 >
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon className="h-[20px] w-[20px]" />
                   {item.label}
                 </Link>
               </li>

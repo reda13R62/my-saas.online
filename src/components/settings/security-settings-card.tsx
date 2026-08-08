@@ -25,20 +25,29 @@ export function SecuritySettingsCard() {
           onChange={setTwoFactor}
         />
 
-        <div className="flex items-center justify-between py-2">
+        {/*
+          FIX: these rows used sm:flex-row, which switches to horizontal layout at a
+          640px *viewport* width — but this card is squeezed into an xl:grid-cols-2
+          grid, so its real width is much narrower. The label+value+badge together
+          didn't fit, clipping the "Verified" badge at the card edge. Keeping these
+          stacked (label above value) at every breakpoint guarantees nothing gets cut
+          off regardless of grid width or device.
+        */}
+
+        <div className="flex flex-col gap-1.5 py-2">
           <span className="text-sm text-muted-foreground">Authenticator App</span>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-foreground">Google Authenticator</span>
             <StatusBadge label="Verified" tone="success" />
           </div>
         </div>
 
-        <div className="flex items-center justify-between py-2">
+        <div className="flex flex-col gap-1.5 py-2">
           <span className="text-sm text-muted-foreground">Backup Codes</span>
           <span className="text-sm font-semibold text-primary">5 remaining</span>
         </div>
 
-        <div className="flex items-center justify-between py-2">
+        <div className="flex flex-col gap-1.5 py-2">
           <span className="text-sm text-muted-foreground">Password changed</span>
           <span className="text-sm font-semibold text-success">30 days ago</span>
         </div>
@@ -63,8 +72,8 @@ export function SecuritySettingsCard() {
                   </p>
                   <p className="text-xs text-muted-foreground">Last active: {s.active}</p>
                 </div>
-                <span className="h-2 w-2 rounded-full bg-success shadow-[0_0_6px_rgba(34,197,94,0.5)]" />
-                <button aria-label="Session options" className="text-muted-foreground hover:text-foreground">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-success shadow-[0_0_6px_rgba(34,197,94,0.5)]" />
+                <button aria-label="Session options" className="shrink-0 text-muted-foreground hover:text-foreground">
                   <MoreVertical className="h-4 w-4" />
                 </button>
               </div>

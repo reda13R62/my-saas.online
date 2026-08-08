@@ -90,7 +90,7 @@ export function TradingPreferencesCard() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Left column */}
           <div className="space-y-5">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <Label>Currency</Label>
                 <Select value="USD" options={["USD", "EUR", "GBP", "JPY"]} />
@@ -154,23 +154,35 @@ export function TradingPreferencesCard() {
                 checked={customHours}
                 onChange={setCustomHours}
               />
-              <div className={cn("mt-3 grid grid-cols-2 gap-3 transition-opacity", customHours ? "opacity-100" : "pointer-events-none opacity-40")}>
-                <div>
+              {/*
+                FIX: these were clipping to "09:0" / "17:0". Root causes:
+                1) grid-cols-2 here split an already-narrow right column in half again,
+                   leaving ~95px per input — not enough for the native time widget + icon.
+                2) type="time" needs an explicit color-scheme so the browser renders its
+                   native icon correctly (and at the right size) on a dark background.
+                Fix: always stack Start above End (instead of a 2-col sub-grid) so each
+                input gets the card's full width, tighten padding to reclaim a few px,
+                set color-scheme: dark, and use tabular-nums so digits don't shift/clip.
+              */}
+              <div className={cn("mt-3 flex flex-col gap-3 transition-opacity", customHours ? "opacity-100" : "pointer-events-none opacity-40")}>
+                <div className="min-w-0">
                   <Label>Start</Label>
                   <input
                     type="time"
                     defaultValue="09:00"
                     disabled={!customHours}
-                    className="w-full rounded-lg border border-border bg-input px-3 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+                    style={{ colorScheme: "dark" }}
+                    className="w-full min-w-0 rounded-lg border border-border bg-input px-2.5 py-2.5 text-sm tabular-nums text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <Label>End</Label>
                   <input
                     type="time"
                     defaultValue="17:00"
                     disabled={!customHours}
-                    className="w-full rounded-lg border border-border bg-input px-3 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+                    style={{ colorScheme: "dark" }}
+                    className="w-full min-w-0 rounded-lg border border-border bg-input px-2.5 py-2.5 text-sm tabular-nums text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
                   />
                 </div>
               </div>

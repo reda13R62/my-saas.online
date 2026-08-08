@@ -76,7 +76,7 @@ function GlowingBrain() {
 
 export function AIInsights() {
   return (
-    <div className="rounded-2xl border border-gray-800 bg-[#0B0F19] p-5 h-full flex flex-col transition-all hover:border-gray-700">
+    <div className="rounded-2xl border border-gray-800 bg-[#0D1117] p-5 h-full flex flex-col transition-all hover:border-gray-700">
       {/* Header */}
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">

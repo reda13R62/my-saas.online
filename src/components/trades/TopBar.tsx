@@ -19,16 +19,16 @@ export default function TopBar() {
       flexShrink: 0,
     }}>
       {/* Stat cards — now take full remaining space */}
-      <div style={{ display: 'flex', gap: 10, flex: 1, minWidth: 0 }}>
+      <div style={{ display: 'flex', gap: 10, flex: 1, minWidth: 0, flexWrap: 'wrap' }}>
         {stats.map(({ label, value, icon: Icon, iconColor, valueColor }) => (
           <div
             key={label}
             style={{
-              flex: 1, minWidth: 0,
+              flex: '1 1 120px', minWidth: 0,
               background: '#0D1117',
               border: '1px solid #1f2937',
               borderRadius: 16,
-              padding: '10px 18px',
+              padding: '10px 14px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -43,14 +43,14 @@ export default function TopBar() {
                 {label}
               </div>
               <div style={{
-                fontSize: 20, fontWeight: 700,
+                fontSize: 20, fontWeight: 800,
                 color: valueColor === '#22c55e' ? '#22c55e' : valueColor,
                 letterSpacing: '-0.3px', whiteSpace: 'nowrap',
               }}>
                 {value}
               </div>
             </div>
-            <div style={{
+            <div className="hidden sm:flex" style={{
               width: 40, height: 40, borderRadius: 12, flexShrink: 0, marginLeft: 12,
               background: `linear-gradient(135deg, ${iconColor}18, ${iconColor}08)`,
               border: `1px solid ${iconColor}25`,

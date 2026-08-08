@@ -20,7 +20,7 @@ const billing = [
 
 export function SubscriptionPanel() {
   return (
-    <div className="flex w-full flex-col gap-6 xl:w-[28rem] xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto xl:sticky xl:top-4">
+    <div className="flex w-full flex-col gap-6 2xl:w-[28rem] 2xl:shrink-0 2xl:max-h-[calc(100vh-2rem)] 2xl:overflow-y-auto 2xl:sticky 2xl:top-4 min-w-0">
       {/* Subscription overview */}
       <SettingsCard variant="primary">
         <CardHeader icon={<Sparkles className="h-3.5 w-3.5" />} title="Subscription" action={<StatusBadge label="Pro Trader" tone="primary" />} />
@@ -35,7 +35,7 @@ export function SubscriptionPanel() {
               Monthly &middot; <span className="text-success font-medium">Save 20% with Annual</span>
             </p>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-secondary/40 p-3 text-center">
               <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Renewal</p>
               <p className="mt-0.5 text-sm font-semibold text-success">June 15</p>
@@ -52,7 +52,7 @@ export function SubscriptionPanel() {
       <SettingsCard>
         <CardHeader title="Plan Features" />
         <CardContent>
-          <div className="grid grid-cols-2 gap-y-3 gap-x-2">
+          <div className="grid grid-cols-1 gap-y-3 gap-x-2 sm:grid-cols-2">
             {features.map((f) => (
               <div key={f} className="flex items-center gap-2 text-sm text-foreground">
                 <Check className="h-4 w-4 shrink-0 text-success" />
@@ -64,7 +64,7 @@ export function SubscriptionPanel() {
       </SettingsCard>
 
       {/* Payment + Billing */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
         <SettingsCard>
           <CardHeader title="Payment Method" />
           <CardContent>

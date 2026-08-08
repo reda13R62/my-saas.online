@@ -3,7 +3,7 @@ import { Clock } from "lucide-react"
 // Page header with title and system status
 export function SettingsHeader() {
   return (
-    <header className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+    <header className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between min-w-0">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground text-balance">Settings &amp; Preferences</h1>
         <p className="mt-1 text-sm text-muted-foreground">Customize your PropPulse experience</p>

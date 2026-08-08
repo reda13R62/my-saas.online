@@ -2,7 +2,7 @@ export type Status = "safe" | "warning" | "danger" | "expired"
 
 export type Account = {
   id: string
-  firm: "FTMO" | "FundedNext"
+  firm: string
   status: Exclude<Status, "expired">
   type: string
   size: string

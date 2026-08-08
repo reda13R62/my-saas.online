@@ -1,7 +1,16 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect, Fragment } from 'react'
 import { ChevronDown, Plus, Minus, Zap, TrendingUp, MoreHorizontal } from 'lucide-react'
 
-const PAIRS = ['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','NZD/USD','USD/CAD','XAU/USD']
+const MARKETS = [
+  { group: 'Forex · Majors',     items: ['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','NZD/USD','USD/CAD'] },
+  { group: 'Forex · Crosses',    items: ['EUR/GBP','EUR/JPY','EUR/CHF','EUR/AUD','EUR/CAD','EUR/NZD','GBP/JPY','GBP/CHF','GBP/AUD','GBP/CAD','GBP/NZD','AUD/JPY','AUD/CAD','AUD/CHF','CAD/JPY','CAD/CHF','CHF/JPY','NZD/JPY','NZD/CAD','NZD/CHF'] },
+  { group: 'Forex · Exotics',    items: ['USD/MXN','USD/ZAR','USD/TRY','USD/SGD','USD/HKD','USD/SEK','USD/NOK','USD/DKK','USD/PLN','USD/HUF','USD/CZK','USD/CNH','USD/INR','USD/BRL'] },
+  { group: 'Indices',            items: ['US500','US30','NAS100','NASDAQ100','ES500','SPX500','GER40','UK100','JPN225','HKG50','AUS200','EU50','FRA40','ESP35','VIX','DXY'] },
+  { group: 'Futures',            items: ['ES (E-mini S&P 500)','NQ (Nasdaq 100)','YM (Dow Jones)','RTY (Russell 2000)','CL (WTI Crude Oil)','GC (Gold)','SI (Silver)','HG (Copper)','ZN (US 10Y T-Note)','ZB (US 30Y Bond)','6E (Euro FX)','6J (Japanese Yen FX)','NG (Natural Gas)'] },
+  { group: 'Bonds & Rates',      items: ['US10Y','US30Y','DE10Y','GB10Y','JP10Y'] },
+  { group: 'Commodities & Metals', items: ['XAU/USD','XAG/USD','XPT/USD','XPD/USD','WTI CRUDE','BRENT','NATURAL GAS','COPPER','SUGAR','COFFEE'] },
+  { group: 'Crypto',             items: ['BTC/USD','ETH/USD','SOL/USD','XRP/USD','BNB/USD','ADA/USD','DOGE/USD','LTC/USD','DOT/USD','AVAX/USD','MATIC/USD'] },
+]
 
 /* ── Holographic Dial ── */
 function HoloDial({ lots, riskAmt }) {
@@ -108,15 +117,18 @@ function RiskSummary({ balance, riskPct, riskAmt, sl, tp, lots }) {
   return (
     <div style={{ display:'flex', flexDirection:'column', height:'100%' }}>
       <div style={{ color:'#6B7280', fontSize:10, fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', marginBottom:10 }}>Risk Summary</div>
-      <div style={{ display:'flex', flexDirection:'column', gap:5, flex:1 }}>
+
+      {/* rows use the existing flex:1 space, just spread evenly instead of clumping at the top */}
+      <div style={{ display:'flex', flexDirection:'column', flex:1, justifyContent:'space-between' }}>
         {rows.map(([k,v,c]) => (
           <div key={k} style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-            <span style={{ color:'#9CA3AF', fontSize:11 }}>{k}</span>
-            <span style={{ color:c||'#E5E7EB', fontSize:11, fontWeight:700 }}>{v}</span>
+            <span style={{ color:'#9CA3AF', fontSize:12.5, fontWeight:500 }}>{k}</span>
+            <span style={{ color:c||'#E5E7EB', fontSize:13, fontWeight:700 }}>{v}</span>
           </div>
         ))}
       </div>
-      {/* Status */}
+
+      {/* Status — unchanged, same size/position as before */}
       <div style={{
         marginTop:10, padding:'10px 12px', borderRadius:12,
         background:'rgba(16,185,129,0.07)', border:'1px solid rgba(16,185,129,0.2)',
@@ -145,6 +157,35 @@ export default function LotSizeCalculator() {
   const [tp,      setTp]      = useState(100)
   const [pair,    setPair]    = useState('EUR/USD')
   const [open,    setOpen]    = useState(false)
+  const btnRef = useRef<HTMLButtonElement | null>(null)
+  const menuRef = useRef<HTMLDivElement | null>(null)
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number; width: number } | null>(null)
+
+  const toggleMenu = () => {
+    if (open) {
+      setOpen(false)
+      return
+    }
+    const r = btnRef.current?.getBoundingClientRect()
+    if (r) setMenuPos({ top: r.bottom + 6, left: r.left, width: r.width })
+    setOpen(true)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const onScroll = (e: Event) => {
+      // Ignore scrolls that originate inside the open menu so you can scroll the list freely
+      if (menuRef.current && e.target instanceof Node && menuRef.current.contains(e.target)) return
+      close()
+    }
+    window.addEventListener('scroll', onScroll, true)
+    window.addEventListener('resize', close)
+    return () => {
+      window.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
 
   const { lots, riskAmt } = useMemo(() => {
     const bal  = parseFloat(balance) || 0
@@ -160,6 +201,13 @@ export default function LotSizeCalculator() {
 
   return (
     <div className="bg-card border border-border rounded-xl" style={{ padding:'18px 20px', display:'flex', flexDirection:'column', gridArea:'calc', overflow:'hidden' }}>
+      <style>{`
+        .prem-numfield { transition: border-color .15s ease, box-shadow .15s ease; }
+        .prem-numfield:focus-within { border-color: rgba(255,122,0,0.6) !important; box-shadow: 0 0 0 1px rgba(255,122,0,0.28), 0 0 16px rgba(255,122,0,0.18) !important; }
+        .prem-numfield input::-webkit-outer-spin-button,
+        .prem-numfield input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .prem-numfield input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+      `}</style>
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16, flexShrink:0 }}>
         <div style={{ display:'flex', alignItems:'center', gap:10 }}>
@@ -202,14 +250,19 @@ export default function LotSizeCalculator() {
 
           {/* Stop Loss */}
           <div>
-            <label className="sec-label" style={{ display:'block', marginBottom:5 }}>Stop Loss (Pips)</label>
-            <div style={{ display:'flex', alignItems:'center', gap:5 }}>
-              <input className="inp" type="number" value={sl} onChange={e=>setSl(Number(e.target.value))} style={{ flex:1 }}/>
-              <span style={{ color:'#6B7280', fontSize:11, flexShrink:0 }}>pips</span>
-              <button onClick={()=>setSl(v=>Math.max(1,v-1))} style={{ width:28, height:28, borderRadius:8, background:'#0F172A', border:'1px solid rgba(255,122,0,0.18)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0 }}>
+            <label className="sec-label" style={{ display:'flex', alignItems:'center', gap:7, marginBottom:7, color:'#E5E7EB', fontSize:11, fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase' }}>
+              <span style={{ width:7, height:7, borderRadius:'50%', background:'#EF4444', boxShadow:'0 0 8px rgba(239,68,68,0.65)' }} />
+              Stop Loss (Pips)
+            </label>
+            <div className="prem-numfield" style={{ display:'flex', alignItems:'center', height:40, borderRadius:10, background:'linear-gradient(180deg, rgba(15,23,42,0.95), rgba(9,13,22,0.95))', border:'1px solid rgba(255,122,0,0.22)', overflow:'hidden' }}>
+              <input type="number" value={sl} onChange={e=>setSl(Number(e.target.value))}
+                style={{ flex:1, minWidth:0, height:'100%', background:'transparent', border:'none', outline:'none', color:'#FFFFFF', fontSize:15, fontWeight:700, padding:'0 12px', fontVariantNumeric:'tabular-nums' }} />
+              <span style={{ color:'#9CA3AF', fontSize:11, fontWeight:600, paddingRight:12, flexShrink:0 }}>pips</span>
+              <div style={{ width:1, height:20, background:'rgba(255,255,255,0.08)', flexShrink:0 }} />
+              <button onClick={()=>setSl(v=>Math.max(1,v-1))} aria-label="Decrease stop loss" style={{ width:34, height:40, background:'transparent', border:'none', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0, transition:'background .15s' }} onMouseEnter={e=>e.currentTarget.style.background='rgba(255,122,0,0.12)'} onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <Minus size={11} style={{ color:'#9CA3AF' }}/>
               </button>
-              <button onClick={()=>setSl(v=>v+1)} style={{ width:28, height:28, borderRadius:8, background:'#0F172A', border:'1px solid rgba(255,122,0,0.18)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0 }}>
+              <button onClick={()=>setSl(v=>v+1)} aria-label="Increase stop loss" style={{ width:34, height:40, background:'transparent', border:'none', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0, transition:'background .15s' }} onMouseEnter={e=>e.currentTarget.style.background='rgba(255,122,0,0.12)'} onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <Plus size={11} style={{ color:'#9CA3AF' }}/>
               </button>
             </div>
@@ -217,14 +270,19 @@ export default function LotSizeCalculator() {
 
           {/* Take Profit */}
           <div>
-            <label className="sec-label" style={{ display:'block', marginBottom:5 }}>Take Profit (Pips)</label>
-            <div style={{ display:'flex', alignItems:'center', gap:5 }}>
-              <input className="inp" type="number" value={tp} onChange={e=>setTp(Number(e.target.value))} style={{ flex:1 }}/>
-              <span style={{ color:'#6B7280', fontSize:11, flexShrink:0 }}>pips</span>
-              <button onClick={()=>setTp(v=>Math.max(1,v-1))} style={{ width:28, height:28, borderRadius:8, background:'#0F172A', border:'1px solid rgba(255,122,0,0.18)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0 }}>
+            <label className="sec-label" style={{ display:'flex', alignItems:'center', gap:7, marginBottom:7, color:'#E5E7EB', fontSize:11, fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase' }}>
+              <span style={{ width:7, height:7, borderRadius:'50%', background:'#22C55E', boxShadow:'0 0 8px rgba(34,197,94,0.65)' }} />
+              Take Profit (Pips)
+            </label>
+            <div className="prem-numfield" style={{ display:'flex', alignItems:'center', height:40, borderRadius:10, background:'linear-gradient(180deg, rgba(15,23,42,0.95), rgba(9,13,22,0.95))', border:'1px solid rgba(255,122,0,0.22)', overflow:'hidden' }}>
+              <input type="number" value={tp} onChange={e=>setTp(Number(e.target.value))}
+                style={{ flex:1, minWidth:0, height:'100%', background:'transparent', border:'none', outline:'none', color:'#FFFFFF', fontSize:15, fontWeight:700, padding:'0 12px', fontVariantNumeric:'tabular-nums' }} />
+              <span style={{ color:'#9CA3AF', fontSize:11, fontWeight:600, paddingRight:12, flexShrink:0 }}>pips</span>
+              <div style={{ width:1, height:20, background:'rgba(255,255,255,0.08)', flexShrink:0 }} />
+              <button onClick={()=>setTp(v=>Math.max(1,v-1))} aria-label="Decrease take profit" style={{ width:34, height:40, background:'transparent', border:'none', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0, transition:'background .15s' }} onMouseEnter={e=>e.currentTarget.style.background='rgba(34,197,94,0.12)'} onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <Minus size={11} style={{ color:'#9CA3AF' }}/>
               </button>
-              <button onClick={()=>setTp(v=>v+1)} style={{ width:28, height:28, borderRadius:8, background:'#0F172A', border:'1px solid rgba(255,122,0,0.18)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0 }}>
+              <button onClick={()=>setTp(v=>v+1)} aria-label="Increase take profit" style={{ width:34, height:40, background:'transparent', border:'none', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', flexShrink:0, transition:'background .15s' }} onMouseEnter={e=>e.currentTarget.style.background='rgba(34,197,94,0.12)'} onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <Plus size={11} style={{ color:'#9CA3AF' }}/>
               </button>
             </div>
@@ -247,29 +305,43 @@ export default function LotSizeCalculator() {
           <div>
             <label className="sec-label" style={{ display:'block', marginBottom:5 }}>Currency Pair</label>
             <div style={{ position:'relative' }}>
-              <button onClick={()=>setOpen(v=>!v)} className="inp" style={{
+              <button ref={btnRef} onClick={toggleMenu} className="inp" style={{
                 display:'flex', alignItems:'center', justifyContent:'space-between',
                 cursor:'pointer', width:'100%',
               }}>
                 <span>{pair}</span>
-                <ChevronDown size={13} style={{ color:'#6B7280' }}/>
+                <ChevronDown size={13} style={{ color:'#6B7280', transform: open?'rotate(180deg)':'none', transition:'transform .15s' }}/>
               </button>
-              {open && (
-                <div style={{
-                  position:'absolute', top:'calc(100% + 4px)', left:0, right:0, zIndex:50,
-                  background:'#0F172A', border:'1px solid rgba(255,122,0,0.22)', borderRadius:10, overflow:'hidden',
-                }}>
-                  {PAIRS.map(p=>(
-                    <button key={p} onClick={()=>{setPair(p);setOpen(false)}} style={{
-                      display:'block', width:'100%', textAlign:'left', padding:'8px 12px',
-                      background: p===pair?'rgba(255,122,0,0.1)':'transparent',
-                      color: p===pair?'#FF7A00':'#D1D5DB', fontSize:12, fontWeight:500,
-                      cursor:'pointer', transition:'background .15s',
-                    }}>
-                      {p}
-                    </button>
-                  ))}
-                </div>
+
+              {open && menuPos && (
+                <>
+                  {/* Click-outside backdrop */}
+                  <div style={{ position:'fixed', inset:0, zIndex:90 }} onClick={()=>setOpen(false)} />
+                  {/* Floating scrollable market menu */}
+                  <div ref={menuRef} style={{
+                    position:'fixed', top:menuPos.top, left:menuPos.left, width:menuPos.width,
+                    zIndex:100, background:'#0F172A', border:'1px solid rgba(255,122,0,0.28)',
+                    borderRadius:12, boxShadow:'0 18px 50px rgba(0,0,0,0.55)',
+                    maxHeight: typeof window !== 'undefined' ? Math.min(320, window.innerHeight - menuPos.top - 8) : 320,
+                    overflowY:'auto',
+                  }}>
+                    {MARKETS.map(g => (
+                      <Fragment key={g.group}>
+                        <div style={{ padding:'10px 12px 4px', color:'#6B7280', fontSize:9.5, fontWeight:800, letterSpacing:'.08em', textTransform:'uppercase' }}>{g.group}</div>
+                        {g.items.map(p => (
+                          <button key={p} onClick={()=>{setPair(p);setOpen(false)}} style={{
+                            display:'block', width:'100%', textAlign:'left', padding:'7px 12px',
+                            background: p===pair?'rgba(255,122,0,0.1)':'transparent',
+                            color: p===pair?'#FF7A00':'#D1D5DB', fontSize:12, fontWeight:500,
+                            cursor:'pointer', transition:'background .15s',
+                          }}>
+                            {p}
+                          </button>
+                        ))}
+                      </Fragment>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           </div>
@@ -281,7 +353,7 @@ export default function LotSizeCalculator() {
         </div>
 
         {/* ── Right: Summary ── */}
-        <div style={{ flexBasis:180, minWidth:140, flexShrink:1 }}>
+        <div style={{ flexBasis:210, minWidth:170, flexShrink:1 }}>
           <RiskSummary balance={balance} riskPct={riskPct} riskAmt={riskAmt} sl={sl} tp={tp} lots={lots}/>
         </div>
       </div>

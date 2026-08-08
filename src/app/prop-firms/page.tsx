@@ -1,10 +1,21 @@
-import Sidebar from '@/components/sidebar';
+'use client'
+
+import { useState } from "react"
+import Sidebar from '@/components/sidebar'
 import { Activity, ChevronDown, Plus, LayoutGrid, List, Lightbulb } from "lucide-react"
 import { SummaryBar } from "@/components/dashboard/summary-bar"
 import { AccountCard } from "@/components/dashboard/account-card"
-import { accounts } from "@/lib/dashboard-data"
+import AddAccountModal from "@/components/prop-firms/AddAccountModal"
+import { accounts as initialAccounts, type Account } from "@/lib/dashboard-data"
 
 export default function Page() {
+  const [accounts, setAccounts] = useState<Account[]>(initialAccounts)
+  const [modalOpen, setModalOpen] = useState(false)
+
+  const handleAddAccount = (account: Account) => {
+    setAccounts((prev) => [account, ...prev])
+  }
+
   return (
 <div className="flex min-h-screen bg-background text-foreground">
       <Sidebar />
@@ -25,12 +36,22 @@ export default function Page() {
               All Accounts
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
             </button>
-            <button className="flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+            <button
+              onClick={() => setModalOpen(true)}
+              className="flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
               <Plus className="h-4 w-4" />
               Add Account
             </button>
           </div>
         </div>
+
+        {/* Add Account Modal */}
+        <AddAccountModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          onSubmit={handleAddAccount}
+        />
 
         {/* Summary */}
         <div className="mt-6">

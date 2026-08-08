@@ -57,7 +57,7 @@ export function AccountCard({ account }: { account: Account }) {
     <article
       className="flex flex-col rounded-2xl border p-5"
       style={{
-        background: "#0B0F19",
+        background: "#0D1117",
         borderColor: "#1f2937",
       }}
     >

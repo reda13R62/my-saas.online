@@ -10,31 +10,64 @@ import { SubscriptionPanel } from "@/components/settings/subscription-panel"
 
 export default function SettingsPage() {
   return (
-    <div className="min-h-screen bg-background lg:flex">
-      {/* Left — Sidebar Navigation */}
-      <Sidebar />
+    <div className="min-h-screen bg-background">
+      <div className="flex min-h-screen">
+        {/* Sidebar */}
+        <Sidebar />
 
-      {/* Right side: main content + subscription panel */}
-      <div className="flex flex-1 flex-col gap-6 p-5 sm:p-6 xl:flex-row xl:gap-8">
-        {/* Center — Main Content */}
-        <main className="flex flex-1 flex-col gap-6">
-          <SettingsHeader />
+        {/* Main Layout */}
+        <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
+          {/* Main Content */}
+          <main className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 xl:pr-6">
+            <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <ProfileCard />
-            <AccountTierCard />
-            <div className="md:col-span-2">
-              <TradingPreferencesCard />
+              <SettingsHeader />
+
+              {/* Cards */}
+              <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+
+                <ProfileCard />
+
+                <AccountTierCard />
+
+                {/* Full Width */}
+                <div className="xl:col-span-2">
+                  <TradingPreferencesCard />
+                </div>
+
+                <SecuritySettingsCard />
+
+                <NotificationPreferencesCard />
+
+              </div>
+
+              <ActionButtons />
+
             </div>
-            <SecuritySettingsCard />
-            <NotificationPreferencesCard />
-          </div>
+          </main>
 
-          <ActionButtons />
-        </main>
-
-        {/* Right — Subscription Panel */}
-        <SubscriptionPanel />
+          {/* Right Panel */}
+          <aside
+            className="
+              w-full
+              border-t
+              border-border
+              bg-background
+              xl:w-[400px]
+              xl:border-l
+              xl:border-t-0
+              xl:sticky
+              xl:top-0
+              xl:h-screen
+              xl:overflow-y-auto
+              xl:shrink-0
+            "
+          >
+            <div className="p-4 sm:p-6">
+              <SubscriptionPanel />
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   )

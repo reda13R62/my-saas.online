@@ -16,7 +16,7 @@ export function SettingsCard({ children, className, variant = "default" }: Setti
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-2xl border p-6 shadow-sm transition-all duration-300 sm:p-8",
+        "group relative w-full overflow-hidden rounded-2xl border p-5 shadow-sm transition-all duration-300 sm:p-6 md:p-8",
         /* variant styles */
         variant === "default" &&
           "border-border bg-card shadow-black/5 hover:shadow-md hover:shadow-black/10",
@@ -49,14 +49,14 @@ interface CardHeaderProps {
 
 export function CardHeader({ icon, title, action, className }: CardHeaderProps) {
   return (
-    <div className={cn("mb-6 flex items-center justify-between gap-3", className)}>
-      <div className="flex items-center gap-2.5">
+    <div className={cn("mb-4 flex items-center justify-between gap-2 sm:gap-3 sm:mb-6", className)}>
+      <div className="flex items-center gap-2.5 min-w-0">
         {icon && (
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary sm:h-7 sm:w-7">
             {icon}
           </span>
         )}
-        <h3 className="text-sm font-semibold tracking-tight text-foreground">{title}</h3>
+        <h3 className="text-sm font-semibold tracking-tight text-foreground truncate">{title}</h3>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

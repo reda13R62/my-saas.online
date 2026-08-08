@@ -41,23 +41,23 @@ export default function TradeDetails() {
         <div className="w-7 h-7 rounded-md flex items-center justify-center" style={{ background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)' }}>
           <BarChart3 size={14} color="#f97316" />
         </div>
-        <span className="text-[13px] font-semibold text-foreground">Trade Details</span>
+        <span className="text-sm font-extrabold text-white tracking-wide uppercase">TRADE DETAILS</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto overflow-x-hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Details Grid */}
         <div className="px-[18px] py-4 border-b border-border">
           <div className="flex flex-col gap-[14px]">
             {detailRows.map(({ label, value, label2, value2 }) => (
               <div key={label} className="flex gap-4 items-start">
                 <div className="flex-1 min-w-0">
-                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">{label}</div>
-                  <div className={`text-[12.5px] leading-relaxed ${label === 'Reason' ? 'text-muted-foreground' : 'text-foreground/80'} ${label === 'Reason' ? 'text-[12px]' : 'text-[12.5px]'}`}>
+                  <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{label}</div>
+                  <div className={`text-[12.5px] leading-relaxed ${label === 'Reason' ? 'text-gray-400' : 'text-gray-300'}`}>
                     {value}
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">{label2}</div>
+                  <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{label2}</div>
                   <div className="text-[12.5px] leading-relaxed" style={{ color: label2 === 'Commission' ? '#ef4444' : '#e5e7eb' }}>
                     {value2}
                   </div>
@@ -72,7 +72,7 @@ export default function TradeDetails() {
           <div className="flex justify-between items-center mb-[10px]">
             <div className="flex items-center gap-[7px]">
               <MessageSquare size={13} className="text-muted-foreground" />
-              <span className="text-[13px] font-semibold text-foreground">Notes</span>
+              <span className="text-sm font-extrabold text-white tracking-wide uppercase">NOTES</span>
             </div>
             <button className="flex items-center gap-[5px] text-[11px] font-semibold cursor-pointer" style={{ color: '#f97316', background: 'rgba(249,115,22,0.1)', border: '1px solid rgba(249,115,22,0.25)', borderRadius: 6, padding: '4px 10px' }}>
               <Edit3 size={11} /> Edit
@@ -87,7 +87,7 @@ export default function TradeDetails() {
         <div className="px-[18px] py-4 border-b border-border">
           <div className="flex items-center gap-[7px] mb-3">
             <Hash size={13} className="text-muted-foreground" />
-            <span className="text-[13px] font-semibold text-foreground">Tags</span>
+            <span className="text-sm font-extrabold text-white tracking-wide uppercase">TAGS</span>
           </div>
           <div className="flex flex-wrap gap-[6px]">
             {tags.length === 0 && (
@@ -111,7 +111,7 @@ export default function TradeDetails() {
         <div className="px-[18px] py-4 border-b border-border">
           <div className="flex items-center gap-[7px] mb-[14px]">
             <TrendingUp size={13} color="#22c55e" />
-            <span className="text-[13px] font-semibold text-foreground">Performance Impact</span>
+            <span className="text-sm font-extrabold text-white tracking-wide uppercase">PERFORMANCE IMPACT</span>
           </div>
           <div className="flex flex-col gap-[6px]">
             {[
@@ -120,14 +120,12 @@ export default function TradeDetails() {
               { label: 'Monthly P&L', value: '+$3,420.00' },
             ].map(({ label, value }) => (
               <div key={label} className="flex items-center justify-between rounded-xl px-[14px] py-[10px]" style={{ background: 'rgba(34,197,94,0.03)', border: '1px solid rgba(34,197,94,0.08)' }}>
-                <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">{label}</div>
+                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{label}</div>
                 <div className="text-[15px] font-extrabold text-green tracking-tight">{value}</div>
               </div>
             ))}
           </div>
         </div>
-
-        <div className="h-6" />
       </div>
     </div>
   );

@@ -30,15 +30,15 @@ export default function TradeHeader() {
       {/* Row 1: symbol + actions */}
       <div className="flex items-center justify-between px-[22px] pt-[14px] pb-[6px]">
         <div className="flex items-center gap-3">
-          <div className="relative w-[38px] h-[26px] shrink-0">
-            <div className="absolute left-0 top-0 w-[26px] h-[26px] rounded-full bg-muted flex items-center justify-center text-[14px] z-[2] border-2 border-background">
+          <div className="relative w-8 h-8 shrink-0">
+            <div className="absolute left-0 top-0 w-7 h-7 rounded-full bg-muted flex items-center justify-center text-sm z-[2] border-2 border-background">
               {trade.flag}
             </div>
-            <div className="absolute left-[14px] top-0 w-[26px] h-[26px] rounded-full bg-muted flex items-center justify-center text-[14px] z-[1] border-2 border-background">
+            <div className="absolute left-3 top-0 w-7 h-7 rounded-full bg-muted flex items-center justify-center text-sm z-[1] border-2 border-background">
               🇺🇸
             </div>
           </div>
-          <span className="text-[20px] font-bold text-foreground tracking-tight">{trade.symbol}</span>
+          <span className="text-[20px] font-extrabold text-white tracking-tight">{trade.symbol}</span>
           <span
             className="text-[11px] font-semibold px-[10px] py-[3px] rounded-md"
             style={{
@@ -51,30 +51,30 @@ export default function TradeHeader() {
           </span>
         </div>
 
-        <div className="flex items-center gap-[9px]">
-          <button className="flex h-10 items-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-black hover:bg-orange-400 transition-colors border-none">
-            <Plus className="size-4" /> Add Trade
+        <div className="flex items-center gap-2">
+          <button className="flex h-9 items-center gap-1.5 rounded-xl bg-orange-500 px-3 text-xs font-semibold text-black hover:bg-orange-400 transition-colors border-none sm:h-10 sm:gap-2 sm:px-4 sm:text-sm">
+            <Plus className="size-3.5 sm:size-4" /> <span className="hidden sm:inline">Add Trade</span>
           </button>
-          <button className="icon-btn"><Pencil size={13} /></button>
-          <button className="icon-btn"><Copy size={13} /></button>
-          <button className="icon-btn danger"><Trash2 size={13} /></button>
+          <button className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"><Pencil size={12} /></button>
+          <button className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"><Copy size={12} /></button>
+          <button className="flex h-8 w-8 items-center justify-center rounded-lg border border-destructive/30 text-destructive/70 hover:text-destructive transition-colors"><Trash2 size={12} /></button>
         </div>
       </div>
 
       {/* Row 2: dates */}
       <div className="flex items-center gap-1.5 px-[22px] pb-[10px]">
-        <span className="text-[11.5px] text-muted-foreground">{trade.entryTime}</span>
-        <span className="text-[11.5px] text-muted-foreground/60">→</span>
-        <span className="text-[11.5px] text-muted-foreground">{trade.exitTime}</span>
-        <span className="text-[11.5px] text-muted-foreground ml-1">{trade.id}</span>
+        <span className="text-[11px] text-gray-400 font-medium">{trade.entryTime}</span>
+        <span className="text-[11px] text-gray-500">→</span>
+        <span className="text-[11px] text-gray-400 font-medium">{trade.exitTime}</span>
+        <span className="text-[11px] text-gray-500 ml-1">{trade.id}</span>
       </div>
 
       {/* Row 3: 7 metrics */}
-      <div className="border-t border-border grid grid-cols-7 px-[22px] py-[13px]">
+      <div className="border-t border-border grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 px-[22px] py-[13px]">
         {metrics.map(({ label, value, color, neon }, i) => (
-          <div key={label} className={`${i > 0 ? 'pl-5' : ''} ${i < metrics.length - 1 ? 'pr-5 border-r border-border' : ''}`}>
-            <div className="text-[10px] font-bold tracking-wider text-muted-foreground mb-1.5 whitespace-nowrap">{label}</div>
-            <div className="text-[15px] font-bold tracking-tight" style={{ color, textShadow: neon ? `0 0 14px ${color}60` : 'none' }}>{value}</div>
+          <div key={label} className="py-1.5 px-2 min-w-0 flex flex-col items-center justify-center text-center border-r border-border last:border-r-0">
+            <div className="text-[10px] font-bold text-gray-400 tracking-wider uppercase mb-1 whitespace-nowrap">{label}</div>
+            <div className="text-[15px] font-extrabold tracking-tight leading-none whitespace-nowrap" style={{ color, textShadow: neon ? `0 0 14px ${color}60` : 'none' }}>{value}</div>
           </div>
         ))}
       </div>

@@ -45,7 +45,7 @@ export function SummaryBar() {
   return (
     <div
       className="rounded-2xl border px-6 py-5"
-      style={{ background: "#0B0F19", borderColor: "#1f2937" }}
+      style={{ background: "#0D1117", borderColor: "#1f2937" }}
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-border">
         {summaryStats.map((stat) => {

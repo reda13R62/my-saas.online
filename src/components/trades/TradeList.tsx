@@ -17,8 +17,8 @@ export default function TradeList() {
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-[14px] py-[13px] border-b border-border shrink-0">
-        <span className="text-[12.5px] font-semibold text-foreground">All Trades ({trades.length})</span>
-        <button className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground bg-transparent border-none cursor-pointer">
+        <span className="text-sm font-extrabold text-white tracking-wide uppercase">ALL TRADES ({trades.length})</span>
+        <button className="flex items-center gap-1 text-[11px] font-medium text-gray-400 bg-transparent border-none cursor-pointer">
           Newest <ChevronDown size={12} />
         </button>
       </div>
@@ -42,7 +42,7 @@ export default function TradeList() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[14px] font-semibold text-foreground leading-none">{t.symbol}</span>
+                    <span className="text-[14px] font-extrabold text-white leading-none">{t.symbol}</span>
                     <span
                       className="rounded-md px-2 py-0.5 text-[12px] font-semibold"
                       style={{
@@ -53,7 +53,7 @@ export default function TradeList() {
                       {t.direction}
                     </span>
                   </div>
-                  <div className="text-[10px] text-muted-foreground">
+                  <div className="text-[10px] text-gray-400 font-medium">
                     {t.entryPrice} → {t.exitPrice}
                   </div>
                 </div>
@@ -65,7 +65,7 @@ export default function TradeList() {
                 >
                   {t.pnlLabel}
                 </div>
-                <div className="text-[10px] text-muted-foreground">{t.entryTime}</div>
+                <div className="text-[10px] text-gray-400 font-medium">{t.entryTime}</div>
               </div>
             </div>
           );
@@ -73,7 +73,7 @@ export default function TradeList() {
       </div>
 
       <div className="py-[11px] text-center border-t border-border shrink-0">
-        <button className="text-[11px] font-medium text-muted-foreground bg-transparent border-none cursor-pointer">Load More</button>
+        <button className="text-[11px] font-medium text-gray-400 bg-transparent border-none cursor-pointer hover:text-white transition-colors">Load More</button>
       </div>
     </div>
   );

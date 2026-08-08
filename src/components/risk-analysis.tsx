@@ -15,7 +15,7 @@ export function RiskAnalysis() {
   const strokeDasharray = `${riskScore * 2.39} 239`;
 
   return (
-    <div className="bg-[#0B0F19] border border-gray-800 rounded-2xl p-6 transition-all hover:border-gray-700">
+    <div className="bg-[#0D1117] border border-gray-800 rounded-2xl p-6 transition-all hover:border-gray-700">
       {/* Header Section */}
       <div className="flex items-center gap-1 mb-6">
         <h3 className="text-[10px] font-bold tracking-widest text-gray-400 uppercase">

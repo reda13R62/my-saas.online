@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   Activity,
   User,
@@ -19,41 +20,43 @@ import { cn } from "@/lib/utils"
 
 type Badge = { label: string; tone: "primary" | "success" }
 
-const navItems: { label: string; icon: typeof User; badge?: Badge; danger?: boolean }[] = [
-  { label: "Account Settings", icon: User },
-  { label: "Subscription & Billing", icon: CreditCard, badge: { label: "PRO", tone: "primary" } },
-  { label: "API & Integrations", icon: Plug, badge: { label: "NEW", tone: "primary" } },
-  { label: "Notifications & Alerts", icon: Bell },
-  { label: "Privacy & Security", icon: Shield },
-  { label: "Trading Rules & Limits", icon: Scale },
-  { label: "Data & Export", icon: Database },
-  { label: "Billing History", icon: Receipt },
-  { label: "Referral Program", icon: Users, badge: { label: "EARN", tone: "success" } },
-  { label: "Danger Zone", icon: AlertTriangle, danger: true },
+const navItems: { label: string; href: string; icon: typeof User; badge?: Badge; danger?: boolean }[] = [
+  { label: "Account Settings", href: "/settings/account", icon: User },
+  { label: "Subscription & Billing", href: "/settings/billing", icon: CreditCard, badge: { label: "PRO", tone: "primary" } },
+  { label: "API & Integrations", href: "/settings/api", icon: Plug, badge: { label: "NEW", tone: "primary" } },
+  { label: "Notifications & Alerts", href: "/settings/notifications", icon: Bell },
+  { label: "Privacy & Security", href: "/settings/security", icon: Shield },
+  { label: "Trading Rules & Limits", href: "/settings/trading", icon: Scale },
+  { label: "Data & Export", href: "/settings/data", icon: Database },
+  { label: "Billing History", href: "/settings/billing-history", icon: Receipt },
+  { label: "Referral Program", href: "/settings/referral", icon: Users, badge: { label: "EARN", tone: "success" } },
+  { label: "Danger Zone", href: "/settings/danger", icon: AlertTriangle, danger: true },
 ]
 
 export function Sidebar() {
-  const [active, setActive] = useState("Account Settings")
+  const pathname = usePathname()
 
   return (
-    <aside className="flex w-full flex-col gap-6 border-border bg-sidebar p-5 lg:h-screen lg:w-72 lg:border-r">
+    <aside className="flex w-full flex-col gap-6 border-border bg-sidebar p-5 lg:h-screen lg:w-72 lg:min-w-0 lg:border-r">
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-1 pt-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
-          <Activity className="h-5 w-5" />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary sm:h-9 sm:w-9">
+          <Activity className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
-        <span className="text-xl font-bold tracking-tight text-foreground">PropPulse</span>
+        <span className="text-lg font-bold tracking-tight text-foreground sm:text-xl truncate">PropPulse</span>
       </div>
 
       {/* Navigation */}
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
-          const isActive = active === item.label
+          // startsWith so nested routes under a section (if any are added later)
+          // still highlight the right sidebar entry.
+          const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
           const Icon = item.icon
           return (
-            <button
+            <Link
               key={item.label}
-              onClick={() => setActive(item.label)}
+              href={item.href}
               className={cn(
                 "group relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-all duration-200",
                 isActive
@@ -64,7 +67,7 @@ export function Sidebar() {
               )}
             >
               <Icon className="h-[18px] w-[18px] shrink-0" />
-              <span className="flex-1 text-left">{item.label}</span>
+              <span className="flex-1 text-left truncate">{item.label}</span>
               {item.badge && (
                 <span
                   className={cn(
@@ -77,16 +80,16 @@ export function Sidebar() {
                   {item.badge.label}
                 </span>
               )}
-            </button>
+            </Link>
           )
         })}
       </nav>
 
       {/* Help card */}
-      <div className="glass rounded-2xl border border-border p-4">
+      <div className="glass rounded-2xl border border-border p-3 sm:p-4">
         <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-foreground">
-          <HelpCircle className="h-4 w-4 text-primary" />
-          Need Help?
+          <HelpCircle className="h-4 w-4 text-primary shrink-0" />
+          <span className="truncate">Need Help?</span>
         </div>
         <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
           Our support team is here to help you 24/7

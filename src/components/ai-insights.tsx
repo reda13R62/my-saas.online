@@ -1,33 +1,50 @@
 "use client"
 
-import { Sparkles, AlertTriangle, CheckCircle2, Clock, ArrowRight } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Sparkles, AlertTriangle, CheckCircle2, Clock, ArrowRight, type LucideIcon } from "lucide-react"
+import { aiInsightsData, type AIInsightStatus } from "@/lib/ai-insights-data"
+import { cn } from "@/lib/utils"
 
-const insights = [
-  {
+// Status → icon + color mapping. Mirrors the Key Insights page so the same
+// insight carries the same severity color in both surfaces (danger = red,
+// positive = emerald, info = sky, warning = amber).
+const STATUS_META: Record<
+  AIInsightStatus,
+  { icon: LucideIcon; iconBg: string; iconGlow: string; iconColor: string; badge: string; dot: string }
+> = {
+  danger: {
+    icon: AlertTriangle,
+    iconBg: "bg-red-500/20",
+    iconGlow: "shadow-[0_0_12px_rgba(239,68,68,0.35)]",
+    iconColor: "text-red-500",
+    badge: "border-red-500/25 bg-red-500/10 text-red-400",
+    dot: "bg-red-400",
+  },
+  warning: {
     icon: AlertTriangle,
     iconBg: "bg-amber-500/20",
-    iconGlow: "shadow-[0_0_12px_rgba(245,158,11,0.4)]",
+    iconGlow: "shadow-[0_0_12px_rgba(245,158,11,0.35)]",
     iconColor: "text-amber-500",
-    title: "Overtrading Detected",
-    description: "You placed 37% more trades than your monthly average. Focus on quality setups.",
+    badge: "border-amber-500/25 bg-amber-500/10 text-amber-400",
+    dot: "bg-amber-400",
   },
-  {
+  positive: {
     icon: CheckCircle2,
     iconBg: "bg-emerald-500/20",
-    iconGlow: "shadow-[0_0_12px_rgba(16,185,129,0.4)]",
+    iconGlow: "shadow-[0_0_12px_rgba(16,185,129,0.35)]",
     iconColor: "text-emerald-500",
-    title: "Risk Management",
-    description: "Your risk per trade is optimal. Keep it up!",
+    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-400",
+    dot: "bg-emerald-400",
   },
-  {
+  info: {
     icon: Clock,
     iconBg: "bg-sky-500/20",
-    iconGlow: "shadow-[0_0_12px_rgba(14,165,233,0.4)]",
+    iconGlow: "shadow-[0_0_12px_rgba(14,165,233,0.35)]",
     iconColor: "text-sky-500",
-    title: "Best Trading Hours",
-    description: "You're most profitable between 9:30 AM – 11:30 AM.",
+    badge: "border-sky-500/25 bg-sky-500/10 text-sky-400",
+    dot: "bg-sky-400",
   },
-]
+}
 
 function GlowingBrain() {
   return (
@@ -75,49 +92,76 @@ function GlowingBrain() {
 }
 
 export function AIInsights() {
+  const router = useRouter()
+
   return (
-    <div className="rounded-2xl border border-gray-800 bg-[#0D1117] p-5 h-full flex flex-col transition-all hover:border-gray-700">
+    <div className="flex h-full flex-col rounded-2xl border border-gray-800 bg-[#0D1117] p-5 transition-all hover:border-gray-700">
       {/* Header */}
-      <div className="flex items-start justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-orange" />
-          <h3 className="text-[11px] font-bold text-white tracking-[0.15em] uppercase">AI Insights</h3>
+      <div className="mb-2 flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <Sparkles className="h-4 w-4 shrink-0 text-orange" />
+          <h3 className="min-w-0 break-words text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+            AI Insights
+          </h3>
         </div>
         <GlowingBrain />
       </div>
 
-      <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-        Personalized insights to help you trade better.
+      <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+        Personalized insights based on your trading behavior.
       </p>
 
-      {/* Insight Cards */}
-      <div className="flex-1 flex flex-col gap-2.5">
-        {insights.map((insight, index) => (
-          <div
-            key={index}
-            className="flex items-start gap-3 rounded-xl bg-[#161b22] border border-gray-800/50 p-3.5"
-          >
+      {/* Insight items */}
+      <div className="flex flex-1 flex-col gap-2.5">
+        {aiInsightsData.insights.map((insight) => {
+          const meta = STATUS_META[insight.status]
+          const preview = insight.preview
+          if (!preview) return null
+          const Icon = meta.icon
+          return (
             <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${insight.iconBg} ${insight.iconGlow}`}
+              key={insight.id}
+              className="flex items-start gap-3 rounded-xl border border-gray-800/50 bg-[#161b22] p-3.5"
             >
-              <insight.icon className={`h-4.5 w-4.5 ${insight.iconColor}`} />
+              <div
+                className={cn(
+                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
+                  meta.iconBg,
+                  meta.iconGlow,
+                )}
+              >
+                <Icon className={`h-4.5 w-4.5 ${meta.iconColor}`} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="min-w-0 break-words text-sm font-semibold text-orange">{preview.title}</h4>
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                      meta.badge,
+                    )}
+                  >
+                    <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />
+                    {preview.badge}
+                  </span>
+                </div>
+                <p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">
+                  {preview.description}
+                </p>
+              </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-orange">
-                {insight.title}
-              </h4>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                {insight.description}
-              </p>
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
-      {/* Footer Button */}
-      <button className="mt-2.5 flex w-full items-center justify-between rounded-xl border border-orange/40 bg-orange/5 px-4 py-3 text-sm font-semibold text-orange transition-all hover:bg-orange/10 hover:border-orange/60">
+      {/* Footer button */}
+      <button
+        type="button"
+        onClick={() => router.push("/ai-insights")}
+        className="mt-3 flex w-full items-center justify-between gap-2 rounded-xl border border-orange/40 bg-orange px-4 py-3 text-sm font-bold text-primary-foreground shadow-[0_0_24px_-8px_rgba(255,122,0,0.7)] transition-all hover:border-orange/60 hover:bg-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange/40"
+      >
         <span>View Detailed Analysis</span>
-        <ArrowRight className="h-4 w-4" />
+        <ArrowRight className="h-4 w-4 shrink-0" />
       </button>
     </div>
   )

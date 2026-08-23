@@ -69,7 +69,7 @@ export function EquityChart() {
   const [activeFilter, setActiveFilter] = useState("ALL")
   
   return (
-    <div className="rounded-2xl border border-gray-800 bg-[#0D1117] p-6 h-full flex flex-col transition-all duration-300 hover:border-gray-700">
+    <div className="rounded-2xl border border-gray-800 bg-[#0B0F19] p-6 h-full flex flex-col transition-all duration-300 hover:border-gray-700">
       <div className="flex items-start justify-between mb-6">
         <div>
           <h3 className="text-[11px] font-bold tracking-[0.15em] text-gray-500 uppercase mb-1.5">
@@ -203,7 +203,7 @@ export function EquityChart() {
               dot={false}
               activeDot={{
                 r: 5,
-                fill: "#0D1117",
+                fill: "#0B0F19",
                 stroke: "#f97316",
                 strokeWidth: 3,
                 filter: "url(#glow)",
@@ -217,7 +217,7 @@ export function EquityChart() {
               x={lastDataPoint.month}
               y={lastDataPoint.value}
               r={5}
-              fill="#0D1117"
+              fill="#0B0F19"
               stroke="#f97316"
               strokeWidth={3}
               filter="url(#glow)"

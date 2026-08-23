@@ -2,20 +2,21 @@
 
 import { Info } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts"
+import { formatMoney, type DashboardMetrics } from "@/lib/date-range"
 
-const data = [
-  { name: "Winning", value: 88, color: "#10b981" }, // أخضر زمردي
-  { name: "Losing", value: 40, color: "#ef4444" },  // أحمر
-]
+export function PerformanceSummary({ metrics }: { metrics: DashboardMetrics }) {
+  const data = [
+    { name: "Winning", value: metrics.winningTrades, color: "#10b981" }, // زمردي
+    { name: "Losing", value: metrics.losingTrades, color: "#ef4444" }, // أحمر
+  ]
 
-const stats = [
-  { label: "Total Trades", value: "128" },
-  { label: "Winning Trades", value: "88" },
-  { label: "Losing Trades", value: "40" },
-  { label: "Expectancy", value: "$192.74", highlight: true },
-]
+  const stats = [
+    { label: "Total Trades", value: String(metrics.totalTrades) },
+    { label: "Winning Trades", value: String(metrics.winningTrades) },
+    { label: "Losing Trades", value: String(metrics.losingTrades) },
+    { label: "Expectancy", value: formatMoney(metrics.averageTrade), highlight: true },
+  ]
 
-export function PerformanceSummary() {
   return (
     <div className="bg-[#0D1117] border border-gray-800 rounded-2xl p-6 transition-all hover:border-gray-700">
       {/* Header Section */}
@@ -75,9 +76,9 @@ export function PerformanceSummary() {
             </PieChart>
           </ResponsiveContainer>
           
-          {/* Center Text (Optional: can add % here) */}
+          {/* Center Text (win rate %) */}
           <div className="absolute inset-0 flex items-center justify-center">
-             <div className="text-[10px] font-bold text-gray-500">68%</div>
+             <div className="text-[10px] font-bold text-gray-500">{metrics.winRate.toFixed(0)}%</div>
           </div>
         </div>
       </div>

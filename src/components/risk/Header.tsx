@@ -1,4 +1,6 @@
-import { Calendar, ChevronDown, Bell, Shield } from 'lucide-react'
+import { Calendar, ChevronDown, Shield } from 'lucide-react'
+import { ProfileMenu } from '@/components/profile-menu'
+import { NotificationDropdown } from '@/components/notification-dropdown'
 
 export default function Header() {
   return (
@@ -26,22 +28,10 @@ export default function Header() {
         </button>
 
         {/* Notifications */}
-        <button className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card hover:bg-accent transition-colors">
-          <Bell className="h-[18px] w-[18px] text-muted-foreground" />
-          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-orange" />
-        </button>
+        <NotificationDropdown />
 
         {/* User */}
-        <button className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 hover:bg-accent transition-colors">
-          <div className="h-9 w-9 rounded-full bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 flex items-center justify-center">
-            <span className="text-xs font-semibold text-white">AM</span>
-          </div>
-          <div className="text-left">
-            <p className="text-[13px] font-medium text-foreground leading-tight">Alex Morgan</p>
-            <p className="text-[11px] text-muted-foreground">Elite Trader</p>
-          </div>
-          <ChevronDown className="h-4 w-4 text-muted-foreground" />
-        </button>
+        <ProfileMenu />
       </div>
     </header>
   )

@@ -1,3 +1,6 @@
+"use client"
+
+import { useMemo } from "react"
 import Sidebar from "@/components/sidebar"
 import { Header } from "@/components/header"
 import { StatCard } from "@/components/stat-card"
@@ -6,6 +9,13 @@ import { AIInsights } from "@/components/ai-insights"
 import { PerformanceSummary } from "@/components/performance-summary"
 import { RiskAnalysis } from "@/components/risk-analysis"
 import { TradingFrequency } from "@/components/trading-frequency"
+import { getTrades } from "@/lib/trade-store"
+import {
+  useDateRange,
+  filterTrades,
+  computeMetrics,
+  formatMoney,
+} from "@/lib/date-range"
 
 // Custom icons matching the original design
 function ProfitIcon() {
@@ -49,12 +59,23 @@ function DrawdownIcon() {
 }
 
 export default function Dashboard() {
+  const selection = useDateRange()
+
+  // Filter the full mock trade set to the active date window, then recalculate
+  // every dashboard metric from ONLY those trades. Memoized and deterministic.
+  const metrics = useMemo(() => {
+    const filtered = filterTrades(getTrades(), selection)
+    return computeMetrics(filtered)
+  }, [selection])
+
+  const profitPositive = metrics.netProfit >= 0
+
   return (
     <div className="min-h-screen bg-background">
       <Sidebar />
       <main className="ml-[232px]">
         <Header />
-        
+
         <div className="px-6 pb-6">
           {/* Page Title */}
           <div className="mb-5">
@@ -68,22 +89,22 @@ export default function Dashboard() {
           <div className="grid grid-cols-4 gap-4 mb-4">
             <StatCard
               title="TOTAL PROFIT"
-              value="$24,571.34"
+              value={formatMoney(metrics.netProfit)}
               change={{
-                value: "12.42%",
-                positive: true,
-                label: "vs last 30 days",
+                value: `${profitPositive ? "+" : ""}${(metrics.netProfit / 100000 * 100).toFixed(2)}%`,
+                positive: profitPositive,
+                label: "selected period",
               }}
               icon={<ProfitIcon />}
               iconBg="bg-green/10"
             />
             <StatCard
               title="WIN RATE"
-              value="68.42%"
+              value={metrics.winRate.toFixed(2) + "%"}
               change={{
-                value: "8.17%",
-                positive: true,
-                label: "vs last 30 days",
+                value: `${metrics.winningTrades}W · ${metrics.losingTrades}L`,
+                positive: metrics.winRate >= 50,
+                label: `${metrics.totalTrades} trades`,
               }}
               icon={<WinRateIcon />}
               iconBg="bg-orange/10"
@@ -101,11 +122,11 @@ export default function Dashboard() {
             />
             <StatCard
               title="DRAWDOWN"
-              value="6.32%"
+              value={metrics.maxDrawdown.toFixed(2) + "%"}
               change={{
-                value: "1.23%",
+                value: metrics.maxDrawdown.toFixed(2) + "%",
                 positive: false,
-                label: "vs last 30 days",
+                label: "max drawdown",
               }}
               icon={<DrawdownIcon />}
               iconBg="bg-red/10"
@@ -124,9 +145,9 @@ export default function Dashboard() {
 
           {/* Bottom Grid */}
           <div className="grid grid-cols-3 gap-4">
-            <PerformanceSummary />
-            <RiskAnalysis />
-            <TradingFrequency />
+            <PerformanceSummary metrics={metrics} />
+            <RiskAnalysis metrics={metrics} />
+            <TradingFrequency metrics={metrics} />
           </div>
         </div>
       </main>

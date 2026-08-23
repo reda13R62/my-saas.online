@@ -2,18 +2,11 @@
 
 import { Info } from "lucide-react"
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
+import type { DashboardMetrics } from "@/lib/date-range"
 
-const data = [
-  { day: "Mon", value: 15 },
-  { day: "Tue", value: 8 },
-  { day: "Wed", value: 12 },
-  { day: "Thu", value: 18 },
-  { day: "Fri", value: 35 },
-  { day: "Sat", value: 10 },
-  { day: "Sun", value: 6 },
-]
+export function TradingFrequency({ metrics }: { metrics: DashboardMetrics }) {
+  const data = metrics.weekdayCounts
 
-export function TradingFrequency() {
   return (
     <div className="bg-[#0D1117] border border-gray-800 rounded-2xl p-6 transition-all hover:border-gray-700">
       {/* Header Section */}
@@ -69,7 +62,7 @@ export function TradingFrequency() {
         <div className="flex flex-col justify-center space-y-4 min-w-[100px] border-l border-gray-800 pl-6">
           <div>
             <p className="text-[10px] font-bold text-gray-500 uppercase tracking-tight">Most Active Day</p>
-            <p className="text-[16px] font-black text-orange-500">Friday</p>
+            <p className="text-[16px] font-black text-orange-500">{metrics.totalTrades > 0 ? metrics.mostActiveDay : "—"}</p>
           </div>
           <div>
             <p className="text-[10px] font-bold text-gray-500 uppercase tracking-tight">Most Active Hour</p>

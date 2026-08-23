@@ -2,16 +2,21 @@
 
 import { Info } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { formatMoney, type DashboardMetrics } from "@/lib/date-range"
 
-const stats = [
-  { label: "Avg. Risk/Trade", value: "1.23%" },
-  { label: "Largest Loss", value: "-$1,234.56", negative: true },
-  { label: "Risk/Reward Ratio", value: "1.92" },
-  { label: "Max Consecutive Loss", value: "3" },
-]
+export function RiskAnalysis({ metrics }: { metrics: DashboardMetrics }) {
+  const stats = [
+    // Avg risk and RR ratio aren't present in the mock trade data, so these
+    // stay as the original baseline rather than inventing values.
+    { label: "Avg. Risk/Trade", value: "1.23%" },
+    { label: "Largest Loss", value: formatMoney(metrics.largestLoss), negative: metrics.largestLoss < 0 },
+    { label: "Risk/Reward Ratio", value: "1.92" },
+    { label: "Max Consecutive Loss", value: String(metrics.maxConsecutiveLosses) },
+  ]
 
-export function RiskAnalysis() {
-  const riskScore = 42;
+  // Simple trade-based risk gauge: share of trades that were losses.
+  const riskScore = metrics.totalTrades > 0 ? Math.round((metrics.losingTrades / metrics.totalTrades) * 100) : 0
+  const riskLevel = riskScore >= 50 ? "High" : riskScore >= 30 ? "Moderate" : "Low"
   const strokeDasharray = `${riskScore * 2.39} 239`;
 
   return (
@@ -76,7 +81,7 @@ export function RiskAnalysis() {
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-xl font-black text-white leading-none">{riskScore}</span>
             <div className="flex flex-col items-center -space-y-1 mt-0.5">
-              <span className="text-[8px] font-bold text-gray-500 uppercase tracking-tighter">Moderate</span>
+              <span className="text-[8px] font-bold text-gray-500 uppercase tracking-tighter">{riskLevel}</span>
               <span className="text-[9px] text-orange-500 font-black uppercase tracking-tight">Risk</span>
             </div>
           </div>

@@ -1,9 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   Activity,
+  ArrowLeft,
   User,
   CreditCard,
   Plug,
@@ -11,8 +12,6 @@ import {
   Shield,
   Scale,
   Database,
-  Receipt,
-  Users,
   AlertTriangle,
   HelpCircle,
 } from "lucide-react"
@@ -28,16 +27,36 @@ const navItems: { label: string; href: string; icon: typeof User; badge?: Badge;
   { label: "Privacy & Security", href: "/settings/security", icon: Shield },
   { label: "Trading Rules & Limits", href: "/settings/trading", icon: Scale },
   { label: "Data & Export", href: "/settings/data", icon: Database },
-  { label: "Billing History", href: "/settings/billing-history", icon: Receipt },
-  { label: "Referral Program", href: "/settings/referral", icon: Users, badge: { label: "EARN", tone: "success" } },
   { label: "Danger Zone", href: "/settings/danger", icon: AlertTriangle, danger: true },
 ]
 
 export function Sidebar() {
   const pathname = usePathname()
+  const router = useRouter()
+
+  function handleBack() {
+    // If there's not enough history to go back to a page inside the app
+    // (e.g. Settings was opened via a bookmark, a new tab, or an external
+    // link), fall back to the Dashboard instead of leaving the app.
+    if (typeof window !== "undefined" && window.history.length <= 2) {
+      router.push("/")
+    } else {
+      router.back()
+    }
+  }
 
   return (
     <aside className="flex w-full flex-col gap-6 border-border bg-sidebar p-5 lg:h-screen lg:w-72 lg:min-w-0 lg:border-r">
+      {/* Back */}
+      <button
+        type="button"
+        onClick={handleBack}
+        className="flex items-center gap-2 rounded-lg px-1 pt-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4 shrink-0" />
+        <span>Back</span>
+      </button>
+
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-1 pt-2">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary sm:h-9 sm:w-9">

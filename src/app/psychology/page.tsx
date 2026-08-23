@@ -27,6 +27,8 @@ import {
 } from 'lucide-react';
 
 import Sidebar from '@/components/sidebar';
+import { ProfileMenu } from '@/components/profile-menu';
+import { NotificationDropdown } from '@/components/notification-dropdown';
 
 const moodData = [
   { date: 'May 12', mood: 35, pnl: -800 },
@@ -349,38 +351,10 @@ export default function App() {
           {/* Right: Controls */}
           <div className="flex items-center gap-3 flex-shrink-0 ml-4">
             {/* Notifications */}
-            <button
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-200"
-              style={{
-                background: 'rgba(22,27,34,0.6)',
-                border: '1px solid rgba(255,255,255,0.06)',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(249,115,22,0.3)'; e.currentTarget.style.background = 'rgba(249,115,22,0.08)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; e.currentTarget.style.background = 'rgba(22,27,34,0.6)'; }}
-            >
-              <Bell className="h-[18px] w-[18px] text-muted-foreground" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-orange" />
-            </button>
+            <NotificationDropdown />
 
             {/* User */}
-            <button
-              className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 transition-all duration-200"
-              style={{
-                background: 'rgba(22,27,34,0.6)',
-                border: '1px solid rgba(255,255,255,0.06)',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(249,115,22,0.3)'; e.currentTarget.style.background = 'rgba(249,115,22,0.08)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; e.currentTarget.style.background = 'rgba(22,27,34,0.6)'; }}
-            >
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 flex items-center justify-center">
-                <span className="text-xs font-semibold text-white">AM</span>
-              </div>
-              <div className="text-left">
-                <p className="text-[13px] font-medium text-foreground leading-tight">Alex Morgan</p>
-                <p className="text-[11px] text-muted-foreground">Elite Trader</p>
-              </div>
-              <ChevronDown className="h-4 w-4 text-muted-foreground" />
-            </button>
+            <ProfileMenu />
           </div>
         </header>
 
